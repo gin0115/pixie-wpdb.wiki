@@ -62,11 +62,16 @@ If you are only planning on having a single connection, you will only need to co
 ```php
 # Basic setup
 
+// Access the global WPDB or a custom instance for additional tables.
 global $wpdb;
 
-$config = [Connection::PREFIX => 'gin0115_'];
+// Configure the builder and/or internal WPDB instance
+$connection_config = [Connection::PREFIX => 'gin0115_'];
 
-new Connection( $wpdb, $config, 'Gin0115\\DB' );
+// Give a *single* Alias
+$builder_alias = 'Gin0115\\DB';
+
+new Connection( $wpdb, $connection_config, $builder_alias );
 ```
 This would then give access to an instance of the QueryBuilder using this connection, via the alias defined `Gin0115\DB`
 ```php
@@ -74,3 +79,33 @@ $foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
 
 // Query "SELECT * FROM gin0115_foo WHERE column = 'red';"
 ```
+
+### Config
+
+It is possible to configure the connection used by your instance of the query builder.
+
+Values
+
+| Key      | Constant | Value | Description |  
+| ----------- | ----------- |----------- |----------- |
+| prefix      | Connection::PREFIX       | STRING | Custom table prefix (will ignore WPDB prefix)|
+| use_wpdb_prefix   | Connection::USE_WPDB_PREFIX        | BOOL | If true will use WPDB prefix and ignore custom prefix
+| clone_wpdb      | Connection::CLONE_WPDB       | BOOL | If true, will clone WPDB to not use GLOBAL instance|
+| show_errors | Connection::SHOW_ERRORS | BOOL | If set to true will configure WPDB to show/hide errors |
+ 
+```php
+$config = [
+    Connection::USE_WPDB_PREFIX => true,
+    Connection::CLONE_WPDB => true,
+    Connection::SHOW_ERRORS => false,
+];
+```
+
+> It is advise to use the class constants over string keys, to avoid BC breakages later on
+
+### Alias
+When you create a connection:
+```PHP
+new \Pixie\Connection($wpdb, $config, 'MyAlias');
+```
+`MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)`), you can use whatever name (with Namespace also, `MyNamespace\\MyClass`) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
