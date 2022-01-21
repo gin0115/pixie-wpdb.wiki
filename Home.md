@@ -54,3 +54,23 @@ If you are planning to just inlcude Pixie direct in your plugin, you can extract
 require_once '/path/to/src/loader.php';
 ```
 > Each class is checked if already loaded, to avoid conflicts if used on multiple plugins.
+
+## Setup
+
+If you are only planning on having a single connection, you will only need to configure the connection once. 
+
+```php
+# Basic setup
+
+global $wpdb;
+
+$config = [Connection::PREFIX => 'gin0115_'];
+
+new Connection( $wpdb, $config, 'Gin0115\\DB' );
+```
+This would then give access to an instance of the QueryBuilder using this connection, via the alias defined `Gin0115\DB`
+```php
+$foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
+
+// Query "SELECT * FROM gin0115_foo WHERE column = 'red';"
+```
