@@ -93,9 +93,10 @@ Values
  
 ```php
 $config = [
+    Connection::PREFIX          => 'acme_',
     Connection::USE_WPDB_PREFIX => true,
-    Connection::CLONE_WPDB => true,
-    Connection::SHOW_ERRORS => false,
+    Connection::CLONE_WPDB      => true,
+    Connection::SHOW_ERRORS     => false,
 ];
 ```
 
