@@ -77,7 +77,7 @@ This would then give access to an instance of the QueryBuilder using this connec
 ```php
 $foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
 ```
-> Query "SELECT * FROM gin0115_foo WHERE column = 'red';"
+> Generated & executed query :: "SELECT * FROM gin0115_foo WHERE column = 'red';"
 ### Config
 
 It is possible to configure the connection used by your instance of the query builder.
