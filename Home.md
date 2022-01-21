@@ -76,10 +76,8 @@ new Connection( $wpdb, $connection_config, $builder_alias );
 This would then give access to an instance of the QueryBuilder using this connection, via the alias defined `Gin0115\DB`
 ```php
 $foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
-
-// Query "SELECT * FROM gin0115_foo WHERE column = 'red';"
 ```
-
+> Query "SELECT * FROM gin0115_foo WHERE column = 'red';"
 ### Config
 
 It is possible to configure the connection used by your instance of the query builder.
