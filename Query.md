@@ -35,7 +35,7 @@ QB::table( Raw::val( 'mytable1 AS t1' ), Raw::val( 'mytable2 AS t2' ) );
 It is possible to define a table using a `Raw` instance, this allows for basic expression such as counting (we have a wrapper for this too)
 ```php
 QB::table( new Raw( '(SELECT * FROM table WHERE col = %s) as count' ), ['a'] )
-    ->select( Raw::val( 'COUNT(*) AS count' ) )
+    ->select( Raw::val( 'COUNT(*) AS field' ) )
     ->get();
 ```
 This would generate the follow query
@@ -55,8 +55,8 @@ $sub_query = $builder
 
 // Put it all together
 $count = $builder
-    ->table( $builder->subQuery( $this, 'count' ) )
-    ->select( Raw::val( 'COUNT(*) AS count' ) )
+    ->table( $builder->subQuery( $sub_query, 'count' ) )
+    ->select( Raw::val( 'COUNT(*) AS field' ) )
     ->first();
 ```    
 
@@ -72,6 +72,12 @@ $query = QB::table( 'my_table' )->select( '*' );
 ```
 
 Using select method multiple times `select( 'a' )->select( 'b' )` will also select `a` and `b`. Can be useful if you want to do conditional selects (within a PHP `if`).
+```PHP
+$builder = QB::table('foo')->select('colA');
+if(thing()){
+    $builder->select('colB');
+}
+```
 
 ## Select Alias
 ```php
