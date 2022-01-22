@@ -81,7 +81,7 @@ $foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
 
 > Generated & executed query :: "SELECT * FROM gin0115_foo WHERE column = 'red'; "
 
-## Config
+## Connection Config
 
 It is possible to configure the connection used by your instance of the query builder.
 
