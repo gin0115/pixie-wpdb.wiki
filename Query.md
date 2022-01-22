@@ -188,10 +188,10 @@ $min = QB::table('players')
 ```
 Would return the total goals scored by players of united.
 
-# Find Easy
+## Fetch Easy
 There are a small selection of helper methods which make basic operation simpler
 
-## Find
+### Find
 ```php
 $user = QB::table('players')->find(45);
 ```
@@ -201,13 +201,13 @@ $user = QB::table('players')->find(45, 'player_id');
 ```
 Will either return a matching player or null for no results found.
 
-## Find All
+### Find All
 ```php
 $united_players = QB::table('players')->findAll('team', 'united');
 ```
 This is a shortcut for `->where('team', '=', 'united')->get()`
 
-## Find or Fail
+### Find or Fail
 ```php
 $user = QB::table('players')->findOrFail(45, 'player_id');
 ```
