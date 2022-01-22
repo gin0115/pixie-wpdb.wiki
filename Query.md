@@ -187,3 +187,8 @@ $min = QB::table('players')
     ->sum('goals');
 ```
 Would return the total goals scored by players of united.
+
+## *Find* Easy
+There are a small selection of helper methods which make basic operation simpler
+
+### 
