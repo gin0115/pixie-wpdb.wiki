@@ -138,7 +138,7 @@ If you are planning on using `Transactions` , it is best to ensure errors are en
 When you create a connection:
 
 ```PHP
-new \Pixie\Connection($wpdb, $config, 'MyAlias');
+new Connection($wpdb, $config, 'MyAlias');
 ```
 
 `MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)` ), you can use whatever name (with Namespace also, `MyNamespace\\MyClass` ) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
@@ -153,7 +153,7 @@ The easiest way to use Pixie is to use the alias facade provided. This allows yo
 
 ```php
 // Create the connection early on.
-$connection = new \Pixie\Connection($wpdb, $config, 'Alias');
+$connection = new Connection($wpdb, $config, 'Alias');
 
 // Insert some data to bar.
 Alias::table('bar')->insert(['column'=>'value']);
@@ -165,8 +165,8 @@ When not using an alias you can instantiate the QueryBuilder handler separately,
 
 ```PHP
 // Create connection and builder instance.
-$connection = new \Pixie\Connection('mysql', $config);
-$qb = new \Pixie\QueryBuilder\QueryBuilderHandler($connection);
+$connection = new Connection($wpdb, $config);
+$qb = new QueryBuilderHandler($connection);
 
 $query = $qb->table('my_table')->where('name', '=', 'Sana');
 $results = $query->get();
