@@ -10,7 +10,7 @@ A lightweight, expressive, query builder for WordPRess it can also be referred a
 
 > **Pixie WPDB** is an adaption of `pixie` originally written by [usmanhalalit](https://github.com/usmanhalalit). [Pixie](https://github.com/usmanhalalit/pixie) is no longer under active development.
 
-## Features
+# Features
 
 * Fluent API
 * Nested Queries
@@ -26,16 +26,16 @@ A lightweight, expressive, query builder for WordPRess it can also be referred a
 $thing = QB::table('someTable')->where('something','=', 'something else')->first();
 ```
 
-## Install
+# Install
 
-### Perquisites
+## Perquisites
 
 * WordPress 5.7+
 * PHP 7.1+
 * MySql 5.7+ or MariaDB 10.2
 * Composer (optional)
 
-### Using [Composer](http://getcomposer.org/doc/00-intro.md#installation-nix)
+## Using [Composer](http://getcomposer.org/doc/00-intro.md#installation-nix)
 
 The easiest way to include Pixie in your project is to use [composer](http://getcomposer.org/doc/00-intro.md#installation-nix). 
 
@@ -43,7 +43,7 @@ The easiest way to include Pixie in your project is to use [composer](http://get
 composer require gin0115/pixie-wpdb
 ```
 
-### Static Loader
+## Static Loader
 
 If you are planning to just inlcude Pixie direct in your plugin, you can extract the `src` directory and add this to your `functions.php` or similar.
 
@@ -53,11 +53,11 @@ require_once '/path/to/src/loader.php';
 ```
 > Each class is checked if already loaded, to avoid conflicts if used on multiple plugins.
 
-## Setup
+# Setup
 
 If you are only planning on having a single connection, you will only need to configure the connection once. 
 
-### Connection
+## Connection
 
 ```php
 # Basic setup
@@ -82,7 +82,7 @@ $foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
 
 > Generated & executed query :: "SELECT * FROM gin0115_foo WHERE column = 'red'; "
 
-### Config
+## Config
 
 It is possible to configure the connection used by your instance of the query builder.
 
@@ -107,7 +107,7 @@ $config = [
 
 > It is advised to use the class constants over string keys, to avoid BC breakages later on
 
-### Alias
+## Alias
 
 When you create a connection:
 
@@ -117,7 +117,7 @@ new \Pixie\Connection($wpdb, $config, 'MyAlias');
 
 `MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)` ), you can use whatever name (with Namespace also, `MyNamespace\\MyClass` ) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
 
-## Static Usage
+# Static Usage
 
 The easiest way to use Pixie is to use the alias facade provided. This allows you to access a builder instance anywhere, much like WPDB. 
 
@@ -129,7 +129,7 @@ $connection = new \Pixie\Connection($wpdb, $config, 'Alias');
 Alias::table('bar')->insert(['column'=>'value']);
 ```
 
-## None Static Usage
+# None Static Usage
 
 When not using an alias you can instantiate the QueryBuilder handler separately, helpful for Dependency Injection and Testing.
 
@@ -144,7 +144,7 @@ $results = $query->get();
 
 `$connection` here is optional, if not given it will always associate itself to the first connection, but it can be useful when you have multiple database connections.
 
-## Credits
+# Credits
 
 This package began as a fork of [Pixie](https://github.com/usmanhalalit/pixie) originally written by [usmanhalalit](https://github.com/usmanhalalit)
 A few features have been inspired by the [Pecee-pixie](https://github.com/skipperbent/pecee-pixie/) fork and continuation, especially the extended aggregate methods.
