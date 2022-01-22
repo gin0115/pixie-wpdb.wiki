@@ -1,5 +1,5 @@
-
 # Pixie WPDB
+
 *A port of the Pixie Query Builder for WordPress/WPDB*
 
 [![GitHub issues](https://img.shields.io/github/release/gin0115/pixie-wpdb)](https://github.com/gin0115/pixie-wpdb/releases)
@@ -51,7 +51,8 @@ composer require gin0115/pixie-wpdb
 If you are planning to just inlcude Pixie direct in your plugin, you can extract the `src` directory and add this to your `functions.php` or similar.
 
 ```php 
-require_once '/path/to/src/loader.php';
+require_once '/path/to/src/loader.php'; 
+
 ```
 > Each class is checked if already loaded, to avoid conflicts if used on multiple plugins.
 
@@ -73,11 +74,15 @@ $builder_alias = 'Gin0115\\DB';
 
 new Connection( $wpdb, $connection_config, $builder_alias );
 ```
+
 This would then give access to an instance of the QueryBuilder using this connection, via the alias defined `Gin0115\DB`
+
 ```php
 $foos = Gin0115\DB::table('foo')->where('column', 'red')->get();
 ```
-> Generated & executed query :: "SELECT * FROM gin0115_foo WHERE column = 'red';"
+
+> Generated & executed query :: "SELECT * FROM gin0115_foo WHERE column = 'red'; "
+
 ### Config
 
 It is possible to configure the connection used by your instance of the query builder.
@@ -86,11 +91,12 @@ Values
 
 | Key      | Constant | Value | Description |  
 | ----------- | ----------- |----------- |----------- |
-| prefix      | Connection::PREFIX       | STRING | Custom table prefix (will ignore WPDB prefix)|
-| use_wpdb_prefix   | Connection::USE_WPDB_PREFIX        | BOOL | If true will use WPDB prefix and ignore custom prefix
-| clone_wpdb      | Connection::CLONE_WPDB       | BOOL | If true, will clone WPDB to not use reference to the instance (usually the $GLOBAL)|
-| show_errors | Connection::SHOW_ERRORS | BOOL | If set to true will configure WPDB to show/hide errors |
+| prefix      | Connection:: PREFIX       | STRING | Custom table prefix (will ignore WPDB prefix)|
+| use_wpdb_prefix   | Connection:: USE_WPDB_PREFIX        | BOOL | If true will use WPDB prefix and ignore custom prefix
+| clone_wpdb      | Connection:: CLONE_WPDB       | BOOL | If true, will clone WPDB to not use reference to the instance (usually the $GLOBAL)|
+| show_errors | Connection:: SHOW_ERRORS | BOOL | If set to true will configure WPDB to show/hide errors |
  
+
 ```php
 $config = [
     Connection::PREFIX          => 'acme_',
@@ -103,8 +109,26 @@ $config = [
 > It is advised to use the class constants over string keys, to avoid BC breakages later on
 
 ### Alias
+
 When you create a connection:
+
 ```PHP
 new \Pixie\Connection($wpdb, $config, 'MyAlias');
 ```
-`MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)`), you can use whatever name (with Namespace also, `MyNamespace\\MyClass`) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
+
+`MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)` ), you can use whatever name (with Namespace also, `MyNamespace\\MyClass` ) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
+
+### None Static Usage
+
+When not using an alias you can instantiate the QueryBuilder handler separately, helpful for Dependency Injection and Testing.
+
+```PHP
+// Create connection and builder instance.
+$connection = new \Pixie\Connection('mysql', $config);
+$qb = new \Pixie\QueryBuilder\QueryBuilderHandler($connection);
+
+$query = $qb->table('my_table')->where('name', '=', 'Sana');
+$results = $query->get();
+```
+
+`$connection` here is optional, if not given it will always associate itself to the first connection, but it can be useful when you have multiple database connections.
