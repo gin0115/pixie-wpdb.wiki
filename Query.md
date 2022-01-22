@@ -285,7 +285,6 @@ This would sort by points, then by goals.
 ```php
 
 $query = QB::table('my_table')->orderBy('points', 'DESC');
-
 if(1==1){
     $query->orderBy('goals', 'DESC');
 }
