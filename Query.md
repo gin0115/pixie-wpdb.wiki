@@ -1,12 +1,4 @@
-# Query
-You **must** use `table()` method before every query, except raw `query()`.
-To select from multiple tables you can use the variadic nature of the method
-```PHP
-QB::table('mytable1', 'mytable2');
-```
-
-
-# Get Easily
+## Basic Examples
 The query below returns the (first) row where id = 3, null if no rows.
 ```PHP
 $row = QB::table('my_table')->find(3);
@@ -21,6 +13,16 @@ The query below will either return the row or throw a `Pixie\Exception` if no re
 ```PHP
 $result = QB::table('my_table')->findOrFail('name', 'Mark');
 ```
+
+# Table
+You **must** use `table()` method before every query, except raw `query()`.
+
+
+To select from multiple tables you can use the variadic nature of the method
+```PHP
+QB::table('mytable1', 'mytable2');
+```
+
 
 # Select
 ```PHP
