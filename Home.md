@@ -54,11 +54,9 @@ require_once '/path/to/src/loader.php';
 ```
 > Each class is checked if already loaded, to avoid conflicts if used on multiple plugins.
 
-# Setup
+# Setup Connection
 
 If you are only planning on having a single connection, you will only need to configure the connection once. 
-
-## Connection
 
 ```php
 # Basic setup
