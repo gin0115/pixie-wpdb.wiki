@@ -21,6 +21,8 @@ A lightweight, expressive, query builder for WordPRess it can also be referred a
 * Custom Alias Facade
 * Raw SQL Expressions
 * Value Type Binding
+* Transaction Support
+* Query Events
 
 ```php
 $thing = QB::table('someTable')->where('something','=', 'something else')->first();
@@ -104,6 +106,11 @@ $config = [
     Connection::SHOW_ERRORS     => false,
 ];
 ```
+
+### Connection::PREFIX
+This allows for the setting of a table prefix. This is then automatically prepended to the table name, in either a table definition or whenever a colum is referenced with its table `table.column`
+* `DB::table('foo')` would be `acme_foo`
+* `select('foo.id')` would be `acme_foo.id`
 
 > It is advised to use the class constants over string keys, to avoid BC breakages later on
 
