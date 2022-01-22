@@ -55,7 +55,7 @@ $sub_query = $builder
 
 // Put it all together
 $count = $builder
-    ->table( $this->subQuery( $this, 'count' ) )
+    ->table( $builder->subQuery( $this, 'count' ) )
     ->select( Raw::val( 'COUNT(*) AS count' ) )
     ->first();
 ```    
