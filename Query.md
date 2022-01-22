@@ -122,13 +122,68 @@ Once you have built your queries conditions (see Where & Join), you can retrieve
 
 ## Get (all)
 Return all results as an array of either arrays of object (see Return Type).
+
 ```PHP
-$query = QB::table('my_table')->where('name', '=', 'Sana');
-$result = $query->get();
+$results = QB::table('my_table')->where('name', '=', 'Sana')->get();
 ```
+
 You can loop through it like:
+
 ```PHP
-foreach ($result as $row) {
+foreach ($results as $row) {
     echo $row->name;
 }
 ```
+
+
+## Get First Row
+```PHP
+$query = QB::table('my_table')->where('name', '=', 'Sana');
+$row = $query->first();
+```
+Returns the first row, or null if there is no record. Using this method you can also make sure if a record exists. Access these like `echo $row->name`.
+
+
+
+## Get Aggregates
+It is possible to get a 
+
+### Count
+```PHP
+$query = QB::table('my_table')->where('name', '=', 'Sana');
+$query->count();
+```
+This will return a count of the number of row returned by the query.
+
+### Average
+```PHP
+$avg = QB::table('players')
+    ->select('team','goals')
+    ->where('team', '=', 'united')
+    ->average('goals');
+```
+Would return the average number of goals scored for each player. Passing a field which doest exist will result in an exception being thrown.
+
+### Min
+```PHP
+$min = QB::table('order_items')
+    ->where('sku', '=', 'foo')
+    ->min('qty');
+```
+Would return the lowest qty from any order item with a sku of foo
+
+### Max
+```PHP
+$min = QB::table('order_items')
+    ->where('sku', '=', 'foo')
+    ->max('qty');
+```
+Would return the hightest qty from any order item with a sku of foo
+
+### Sum
+```PHP
+$min = QB::table('players')
+    ->where('team', '=', 'united')
+    ->sum('goals');
+```
+Would return the total goals scored by players of united.
