@@ -60,6 +60,8 @@ require_once '/path/to/src/loader.php';
 
 If you are only planning on having a single connection, you will only need to configure the connection once. 
 
+### Connection
+
 ```php
 # Basic setup
 
