@@ -11,7 +11,6 @@ A lightweight, expressive, query builder for WordPRess it can also be referred a
 > **Pixie WPDB** is an adaption of `pixie` originally written by [usmanhalalit](https://github.com/usmanhalalit). [Pixie](https://github.com/usmanhalalit/pixie) is no longer under active development.
 
 # Features
-
 * Fluent API
 * Nested Queries
 * Multiple Connections
@@ -107,14 +106,36 @@ $config = [
 ];
 ```
 
-### Connection::PREFIX
+> It is advised to use the class constants over string keys, to avoid BC breakages later on
+
+### Connection:: PREFIX
+
+> @type string
+
 This allows for the setting of a table prefix. This is then automatically prepended to the table name, in either a table definition or whenever a colum is referenced with its table `table.column`
+
 * `DB::table('foo')` would be `acme_foo`
 * `select('foo.id')` would be `acme_foo.id`
 
-> It is advised to use the class constants over string keys, to avoid BC breakages later on
+### Connection:: USE_WPDB_PREFIX
 
-## Alias
+> @type Bool
+
+If this is defined and set to true, the table prefix will be set to match that of the passed `WPDB` instance. Any custom prefix added will be over ruled using this option.
+
+### Connection:: CLONE_WPDB
+
+> @type Bool
+
+If this is defined and set to true, the instance of `WPDB` passed, will be cloned. This allows you to make changes such as show errors, without having other plugins change the GLOBAL WPDB or your changes effecting them. 
+
+### Connection:: SHOW_ERRORS
+
+> @type Bool
+
+If you are planning on using `Transactions` , it is best to ensure errors are enabled. This allows for auto ROLLBACK or COMMIT, through catching Exceptions. If you need to define this either way, its best to also CLONE_WPDB to avoid side effects.
+
+## Query Builder Alias
 
 When you create a connection:
 
@@ -124,7 +145,11 @@ new \Pixie\Connection($wpdb, $config, 'MyAlias');
 
 `MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)` ), you can use whatever name (with Namespace also, `MyNamespace\\MyClass` ) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
 
-# Static Usage
+# Usage
+
+Once a connection is created, the builder can be accessed either directly using the Alias Facade or by creating an instance.
+
+## Static Usage
 
 The easiest way to use Pixie is to use the alias facade provided. This allows you to access a builder instance anywhere, much like WPDB. 
 
@@ -136,7 +161,7 @@ $connection = new \Pixie\Connection($wpdb, $config, 'Alias');
 Alias::table('bar')->insert(['column'=>'value']);
 ```
 
-# None Static Usage
+## None Static Usage
 
 When not using an alias you can instantiate the QueryBuilder handler separately, helpful for Dependency Injection and Testing.
 
