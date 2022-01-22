@@ -120,7 +120,7 @@ Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myf
 # Fetch Results
 Once you have built your queries conditions (see Where & Join), you can retrieve your results.
 
-## Get (all)
+## All
 Return all results as an array of either arrays of object (see Return Type).
 
 ```PHP
@@ -136,7 +136,7 @@ foreach ($results as $row) {
 ```
 
 
-## Get First Row
+## First
 ```PHP
 $query = QB::table('my_table')->where('name', '=', 'Sana');
 $row = $query->first();
@@ -145,7 +145,7 @@ Returns the first row, or null if there is no record. Using this method you can 
 
 
 
-## Get Aggregates
+## Aggregates
 It is possible to get a 
 
 ### Count
