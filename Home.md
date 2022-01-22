@@ -118,6 +118,18 @@ new \Pixie\Connection($wpdb, $config, 'MyAlias');
 
 `MyAlias` is the name for the class alias you want to use (like `MyAlias::table(...)` ), you can use whatever name (with Namespace also, `MyNamespace\\MyClass` ) you like or you may skip it if you don't need an alias. Alias gives you the ability to easily access the QueryBuilder class across your application.
 
+### Static Usage
+
+The easiest way to use Pixie is to use the alias facade provided. This allows you to access a builder instance anywhere, much like WPDB. 
+
+```php
+// Create the connection early on.
+$connection = new \Pixie\Connection($wpdb, $config, 'Alias');
+
+// Insert some data to bar.
+Alias::table('bar')->insert(['column'=>'value']);
+```
+
 ### None Static Usage
 
 When not using an alias you can instantiate the QueryBuilder handler separately, helpful for Dependency Injection and Testing.
@@ -132,3 +144,8 @@ $results = $query->get();
 ```
 
 `$connection` here is optional, if not given it will always associate itself to the first connection, but it can be useful when you have multiple database connections.
+
+## Credits
+
+This package began as a fork of [Pixie](https://github.com/usmanhalalit/pixie) originally written by [usmanhalalit](https://github.com/usmanhalalit)
+A few features have been inspired by the [Pecee-pixie](https://github.com/skipperbent/pecee-pixie/) fork and continuation, especially the extended aggregate methods.
