@@ -133,7 +133,7 @@ If this is defined and set to true, the instance of `WPDB` passed, will be clone
 
 If you are planning on using `Transactions` , it is best to ensure errors are enabled. This allows for auto ROLLBACK or COMMIT, through catching Exceptions. If you need to define this either way, its best to also CLONE_WPDB to avoid side effects.
 
-## Query Builder Alias
+## Connection Alias
 
 When you create a connection:
 
