@@ -188,7 +188,14 @@ $min = QB::table('players')
 ```
 Would return the total goals scored by players of united.
 
-## *Find* Easy
+## Find Easy
 There are a small selection of helper methods which make basic operation simpler
 
-### 
+### Find
+```php
+$user = QB::table('players')->find(45);
+```
+Attempts to find the player with an `id` of 45. A second parameter can be passed, to set the column.
+```php
+$user = QB::table('players')->find(45, 'player_id');
+```
