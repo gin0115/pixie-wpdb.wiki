@@ -46,7 +46,7 @@ This would result in `SELECT column as alias` as part of the query.
 There are 2 ways to express selecting a value from within a stored JSON object.  
 `{"someKey": "someValue","someArray":[1,2,3], "someObj":{"a":"apple","b":"banana"}}`
 
-### Using Larvel style selectors.
+**### **Using Laravel style selectors.**
 ```php
 ->select(['column->someObj->a' => 'jsonAlias'])
 ```
@@ -55,7 +55,7 @@ To access arrays values use `->select(['column->someArray[1]' => 'jsonAlias'])`
 
 > Please note using Laravel style selectors without an alias, will result in an exception being thrown. example `->select('column->someObj->a')`
 
-### Using selectJson() helper
+**Using selectJson() helper**
 ```php
 ->selectJson('column', ['someObj', 'a'], 'jsonAlias')
 ```
