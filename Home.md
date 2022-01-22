@@ -106,7 +106,7 @@ $config = [
 
 > It is advised to use the class constants over string keys, to avoid BC breakages later on
 
-### Connection:: PREFIX
+### PREFIX
 
 > @type string
 
@@ -115,19 +115,19 @@ This allows for the setting of a table prefix. This is then automatically prepen
 * `DB::table('foo')` would be `acme_foo`
 * `select('foo.id')` would be `acme_foo.id`
 
-### Connection:: USE_WPDB_PREFIX
+### USE_WPDB_PREFIX
 
 > @type Bool
 
 If this is defined and set to true, the table prefix will be set to match that of the passed `WPDB` instance. Any custom prefix added will be over ruled using this option.
 
-### Connection:: CLONE_WPDB
+### CLONE_WPDB
 
 > @type Bool
 
 If this is defined and set to true, the instance of `WPDB` passed, will be cloned. This allows you to make changes such as show errors, without having other plugins change the GLOBAL WPDB or your changes effecting them. 
 
-### Connection:: SHOW_ERRORS
+### SHOW_ERRORS
 
 > @type Bool
 
