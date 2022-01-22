@@ -210,3 +210,32 @@ This is a shortcut for `->where('team', '=', 'united')->get()`
 $user = QB::table('players')->findOrFail(45, 'player_id');
 ```
 Unlike the regular `find()`, this will throw an exception if no result found.
+
+# Order & Group By
+You can group and order by a mixture of values
+
+## Order By
+```php
+$results = QB::table('my_table')
+    ->orderBy('created_at', 'ASC');
+```
+It is possible to orderBy multiple columns
+```php
+// As an array
+$results = QB::table('my_table')
+    ->orderBy(['points','goals'], 'DESC')
+    ->get();
+
+// Each defined, to allow conditionals.
+$query = QB::table('my_table')
+    ->orderBy('points', 'DESC');
+if(1==1){
+    $query->orderBy('goals', 'DESC');
+}
+$results = $query->get();
+    
+```
+This would sort by points, then by goals. If y
+
+# Offset & Limit
+
