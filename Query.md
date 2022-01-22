@@ -18,6 +18,9 @@ $result = QB::table( 'my_table' )->findOrFail( 'name', 'Mark' );
 You **must** use `table()` method before every query, except raw `query()`.
 
 ## Single
+```PHP
+QB::table( 'mytable1' );
+```
 
 ## Multiple
 
@@ -81,7 +84,7 @@ if(thing()){
 
 ## Select Alias
 ```php
-->select(['column'=>'alias'])
+QB::table('foo')->select(['column'=>'alias'])
 ```
 This would result in `SELECT column as alias` as part of the query.
 
@@ -91,7 +94,7 @@ There are 2 ways to express selecting a value from within a stored JSON object.
 
 **Using Laravel style selectors.**
 ```php
-->select(['column->someObj->a' => 'jsonAlias'])
+QB::table('foo')->select(['column->someObj->a' => 'jsonAlias'])
 ```
 This would return results with `{jsonAlias => "apple"}`  
 To access arrays values use `->select(['column->someArray[1]' => 'jsonAlias'])`
@@ -100,7 +103,7 @@ To access arrays values use `->select(['column->someArray[1]' => 'jsonAlias'])`
 
 **Using selectJson() helper**
 ```php
-->selectJson( 'column', ['someObj', 'a'], 'jsonAlias' )
+QB::table('foo')->selectJson( 'column', ['someObj', 'a'], 'jsonAlias' )
 ```
 This would return results with `{jsonAlias => "apple"}`  
 
@@ -110,6 +113,6 @@ This would return results with `{jsonAlias => "apple"}`
 
 ## Select Distinct
 ```PHP
-->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
+QB::table('foo')->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
 ```
 Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myfield2`
