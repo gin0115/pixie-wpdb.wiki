@@ -1,4 +1,4 @@
-## Basic Examples
+**Basic Examples**
 The query below returns the (first) row where id = 3, null if no rows.
 ```PHP
 $row = QB::table('my_table')->find(3);
