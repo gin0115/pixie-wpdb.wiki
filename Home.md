@@ -1,7 +1,4 @@
-## Pixie WPDB
-
-*A port of the Pixie Query Builder for WordPress/WPDB*
-
+*Pixie WPDB A port of the Pixie Query Builder for WordPress/WPDB*  
 [![GitHub issues](https://img.shields.io/github/release/gin0115/pixie-wpdb)](https://github.com/gin0115/pixie-wpdb/releases)
 ![](https://github.com/gin0115/pixie-wpdb/workflows/GitHub_CI/badge.svg " ")
 [![codecov](https://codecov.io/gh/gin0115/pixie-wpdb/branch/master/graph/badge.svg?token=4yEceIaSFP)](https://codecov.io/gh/gin0115/pixie-wpdb)
