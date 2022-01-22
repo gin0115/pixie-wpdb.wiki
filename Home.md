@@ -36,7 +36,7 @@ $thing = QB::table('someTable')->where('something','=', 'something else')->first
 * MySql 5.7+ or MariaDB 10.2
 * Composer (optional)
 
-## Using [Composer](http://getcomposer.org/doc/00-intro.md#installation-nix)
+## Using Composer
 
 The easiest way to include Pixie in your project is to use [composer](http://getcomposer.org/doc/00-intro.md#installation-nix). 
 
