@@ -89,7 +89,7 @@ This would result in `SELECT column as alias` as part of the query.
 There are 2 ways to express selecting a value from within a stored JSON object.  
 `{"someKey": "someValue","someArray":[1,2,3], "someObj":{"a":"apple","b":"banana"}}`
 
-**### **Using Laravel style selectors.**
+**Using Laravel style selectors.**
 ```php
 ->select(['column->someObj->a' => 'jsonAlias'])
 ```
@@ -110,5 +110,6 @@ This would return results with `{jsonAlias => "apple"}`
 
 ## Select Distinct
 ```PHP
-->selectDistinct(array( 'mytable.myfield1', 'mytable.myfield2' ));
+->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
 ```
+Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myfield2`
