@@ -199,3 +199,16 @@ Attempts to find the player with an `id` of 45. A second parameter can be passed
 ```php
 $user = QB::table('players')->find(45, 'player_id');
 ```
+Will either return a matching player or null for no results found.
+
+## Find All
+```php
+$united_players = QB::table('players')->findAll('team', 'united');
+```
+This is a shortcut for `->where('team', '=', 'united')->get()`
+
+## Find or Fail
+```php
+$user = QB::table('players')->findOrFail(45, 'player_id');
+```
+Unlike the regular `find()`, this will throw an exception if no result found.
