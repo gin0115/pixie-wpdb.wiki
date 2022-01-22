@@ -17,11 +17,48 @@ $result = QB::table('my_table')->findOrFail('name', 'Mark');
 # Table
 You **must** use `table()` method before every query, except raw `query()`.
 
+## Single
+
+## Multiple
 
 To select from multiple tables you can use the variadic nature of the method
 ```PHP
 QB::table('mytable1', 'mytable2');
 ```
+With alias 
+```PHP
+QB::table(Raw::val('mytable1 AS t1'), Raw::val('mytable2 AS t2'));
+```
+> Support for array `['table' => 'alias']` alias's coming soon
+
+## Raw/Expression
+It is possible to define a table using a `Raw` instance, this allows for basic expression such as counting (we have a wrapper for this too)
+```php
+QB::table(new Raw('(SELECT * FROM table WHERE col = %s) as count'), ['a'])
+    ->select(Raw::val('COUNT(*) AS count'))
+    ->get();
+```
+This would generate the follow query
+```sql
+SELECT COUNT(*) AS field FROM (SELECT * FROM table WHERE col = 'a') as count
+```
+## Sub Queries
+It is also possible to create a sub query to use as the "table".
+```php
+// Create an instance of a builder (static method not suitable)
+$builder = new QueryBuilderHandler();
+
+// Create the sub query
+$sub_query = $builder
+    ->table('table')
+    ->where('col', Binding::string('a'));
+
+// Put it all together
+$count = $builder
+    ->table( $this->subQuery($this, 'count')
+    ->select(Raw::val('COUNT(*) AS count'))
+    ->first();
+```    
 
 
 # Select
