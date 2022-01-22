@@ -116,3 +116,19 @@ This would return results with `{jsonAlias => "apple"}`
 QB::table('foo')->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
 ```
 Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myfield2`
+
+# Fetch Results
+Once you have built your queries conditions (see Where & Join), you can retrieve your results.
+
+## Get (all)
+Return all results as an array of either arrays of object (see Return Type).
+```PHP
+$query = QB::table('my_table')->where('name', '=', 'Sana');
+$result = $query->get();
+```
+You can loop through it like:
+```PHP
+foreach ($result as $row) {
+    echo $row->name;
+}
+```
