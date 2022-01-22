@@ -120,7 +120,7 @@ Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myf
 # Fetch Results
 Once you have built your queries conditions (see Where & Join), you can retrieve your results.
 
-## All
+## Get All
 Return all results as an array of either arrays of object (see Return Type).
 
 ```PHP
@@ -136,7 +136,7 @@ foreach ($results as $row) {
 ```
 
 
-## First
+## Get First
 ```PHP
 $query = QB::table('my_table')->where('name', '=', 'Sana');
 $row = $query->first();
@@ -188,10 +188,8 @@ $min = QB::table('players')
 ```
 Would return the total goals scored by players of united.
 
-## Fetch Easy
-There are a small selection of helper methods which make basic operation simpler
 
-### Find
+## Find
 ```php
 $user = QB::table('players')->find(45);
 ```
@@ -201,13 +199,13 @@ $user = QB::table('players')->find(45, 'player_id');
 ```
 Will either return a matching player or null for no results found.
 
-### Find All
+## Find All
 ```php
 $united_players = QB::table('players')->findAll('team', 'united');
 ```
 This is a shortcut for `->where('team', '=', 'united')->get()`
 
-### Find or Fail
+## Find or Fail
 ```php
 $user = QB::table('players')->findOrFail(45, 'player_id');
 ```
