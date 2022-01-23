@@ -266,18 +266,32 @@ You can group and order by a mixture of values
 
 ## Order By
 
+It is possible to order the results by single or multiple columns in either direction. 
+
+### Single Column
+
 ```php
-$results = QB::table('my_table')
-    ->orderBy('created_at', 'ASC');
+// ASC Direction by default.
+QB::table('my_table')
+    ->orderBy('created_at');
+
+// You can change direction using.
+QB::table('my_table')
+    ->orderBy(['created_at' => 'DESC'])
+
+// If you wish to use a Raw expression, you can set the direction using the
+// default direction.
+QB::table('my_table')
+    ->orderBy(new Raw('column = %s',['foo']), 'DESC')
+// ORDER BY column = 'foo' DESC
 ```
 
-It is possible to orderBy multiple columns
+### Multiple Columns
 
 ```php
-
+// ASC Direction by default.
 $results = QB::table('my_table')
-    ->orderBy(['points','goals'], 'DESC')
-    ->get();
+    ->orderBy(['points','goals']);
 ```
 
 This would sort by points, then by goals. 
