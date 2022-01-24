@@ -15,10 +15,33 @@ It is possible to order a query by a single or multiple values. The basic `arrow
 | 1 | Some Tile| {"stats":{"likes":450, "dislikes":5}}|
 | 2 | Foo Bar| {"stats":{"likes":45, "dislikes":500}}|
 | 3 | Words| {"stats":{"likes":85463, "dislikes":785}}|
-| 4 | Examples | {"stats":{"likes":45, "dislikes":45}}|
+| 4 | Examples | {"stats":{"likes":45, "dislikes":14}}|
 
 ```php
 $builder
     ->orderByJson('metaData',['stats','likes'], 'DESC')
     ->orderByJson('metaData',['stats','dislikes'], 'ASC')
+// Results
+  0 => {
+    "id": "3",
+    "string": "Words",
+    "jsonCol": "{"stats":{"likes":85463,"dislikes":785}}"
+  }
+  1 => {
+    "id": "1",
+    "string": "Some Tile",
+    "jsonCol": "{"stats":{"likes":450,"dislikes":5}}"
+  }
+  2 => {
+    "id": "4",
+    "string": "Examples",
+    "jsonCol": "{"stats":{"likes":45,"dislikes":14}}"
+  }
+  3 => {
+    "id": "2",
+    "string": "Foo Bar",
+    "jsonCol": "{"stats":{"likes":45,"dislikes":500}}"
+  }
+
+
 ```
