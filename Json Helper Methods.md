@@ -37,7 +37,8 @@ $builder->table('foo')
 ```
 ---
 
-# whereJson() & orWhereJson()
+# whereJson()
+> Also includes `orWhereJson()`
 
 It is possible to select single values (either inner object/array or just values) from within JSON documents. 
 
@@ -80,7 +81,8 @@ $builder->table('foo')
 ```
 ---
 
-# whereNotJson() & orWhereNotJson()
+# whereNotJson()
+> Also includes `orWhereNotJson()`
 
 It is possible to create a `Where value inside JSON document doesn't match the operator and value defined.
 
