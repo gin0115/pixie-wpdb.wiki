@@ -33,7 +33,7 @@ $thing = QB::table('someTable')->where('something','=', 'something else')->first
 
 * WordPress 5.7+
 * PHP 7.1+
-* MySql 5.7+ or MariaDB 10.2
+* MySql 5.7+ or MariaDB 10.2+
 * Composer (optional)
 
 ## Using Composer
