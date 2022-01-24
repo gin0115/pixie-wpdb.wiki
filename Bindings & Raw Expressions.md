@@ -41,4 +41,50 @@ Each of these examples would result in the same outcome.
 new Binding($value, 'string');
 new Binding($value, Binding::STRING);
 Binding::asString($value);
+```
+
+# Raw Expressions
+
+To make creating nested queries easier and to allow **Raw SQL** to be added to queries, you can use the `Raw` object. These can be used for most values from Table Names, Columns, Values and more. 
+
+**As Select**
+```php
+$builder->table('foo')
+    ->select(new Raw('count(foo.id) as tot'), 'otherCol')
+    ->where(....)
+```
+_Resulting Queries_
+```php
+"SELECT count(foo.id) as tot, otherCol FROM foo...."
+```
+
+**As Value**
+```php
+$builder->table('foo')
+    ->insert(['date' => new Raw('CURRENT_TIMESTAMP'), 'someString' => 'The Value']);
+```
+_Resulting Queries_
+```php
+// Query for prepare
+"INSERT INTO foo (date,someString) VALUES (CURRENT_TIMESTAMP,%s)"
+// Query executed
+"INSERT INTO foo (date,someString) VALUES (CURRENT_TIMESTAMP,'The Value')"
+```
+> This allows for the passing of un commented string to queries.
+
+The Raw object even allows the binding of values within it self.
+
+```php
+$raw = new Raw("SELECT * FROM table WHERE id = %d", [$the_id]);
+
+// This would be resolved via WPDB prepare and inserted where ever you added the Raw statement.
+```
+
+If you are planning to not use any bindings and want a simpler way to express the expression you can either use the `Bindings::asRaw()` or use `Raw::val($value)`
+
+```php
+$raw = new Raw('Something', []);
+// Is the same as
+Raw::val('Something');
+```
 
