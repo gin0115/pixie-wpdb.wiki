@@ -21,13 +21,23 @@ $results = $wpdb->get_results( $statement );
 ```
 
 **Types**
-| static method      | type (string) | type (constant) | placeholder |
+| As Static Method      | Type (string) | Type (constant) | Placeholder |
 | ----------- | ----------- |----------- |----------- |
-| `Bindings::asString($val)` | `string` | `Bindings::STRING` | `%s`|
-| `Bindings::asInt($val)` | `int` | `Bindings::INT` | `%d`|
-| `Bindings::asFloat($val)` | `float` | `Bindings::FLOAT` | `%f`|
-| `Bindings::asBool($val)` | `bool` | `Bindings::BOOL` | `%d`|
-| `Bindings::asRaw($val)` | `raw` | `Bindings::RAW` | n/a|
-| `Bindings::asJson($val)` | `json` | `Bindings::JSON` | `%s`|
+| `Binding::asString($val)` | `string` | `Binding::STRING` | `%s`|
+| `Binding::asInt($val)` | `int` | `Binding::INT` | `%d`|
+| `Binding::asFloat($val)` | `float` | `Binding::FLOAT` | `%f`|
+| `Binding::asBool($val)` | `bool` | `Binding::BOOL` | `%d`|
+| `Binding::asRaw($val)` | `raw` | `Binding::RAW` | n/a|
+| `Binding::asJson($val)` | `json` | `Binding::JSON` | `%s`|
 
-**Static Methods**
+> If you using `new Binding($val, $type)`, it is advised to the constant, over the string value.
+
+All `Raw` values will see this cast as a Raw with no binding and acts a shortcut to `new Raw($expression, [])`
+
+**Example**  
+Each of these examples would result in the same outcome.
+```php
+new Binding($value, 'string');
+new Binding($value, Binding::STRING);
+Binding::asString($value);
+
