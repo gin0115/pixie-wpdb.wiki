@@ -167,7 +167,7 @@ $builder->table('foo')
 
 > Don't forget you can use bindings to help avoid XSS injection  
 ```php
-->whereJson('column', ['json','object'], [Bindings::asInt($variable1), Bindings::asInt($variable2)])
+->whereJson('column', ['json','object'], [Bindings::asString($variable1), Bindings::asString($variable2)])
 ```
 ---
 
