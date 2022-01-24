@@ -27,27 +27,20 @@ $builder->table('foo')
 ```
 **Results**
 ```php
-
-  0 => {
-    "id": "3",
-    "string": "Words",
-    "jsonCol": "{"stats":{"likes":85463,"dislikes":785}}"
-  }
+  0 => { id:"3", string:"Words", jsonCol:{stats:{likes:85463, dislikes:785}}},
   1 => {
-    "id": "1",
-    "string": "Some Tile",
-    "jsonCol": "{"stats":{"likes":450,"dislikes":5}}"
-  }
+    id: 1,
+    string: "Some Tile",
+    jsonCol: {stats:{likes:450,dislikes:5}}
+  },
   2 => {
-    "id": "4",
-    "string": "Examples",
-    "jsonCol": "{"stats":{"likes":45,"dislikes":14}}"
-  }
+    id: 4,
+    string: "Examples",
+    jsonCol: {stats:{likes:45,dislikes:14}}
+  },
   3 => {
-    "id": "2",
-    "string": "Foo Bar",
-    "jsonCol": "{"stats":{"likes":45,"dislikes":500}}"
+    id: 2,
+    string: "Foo Bar",
+    jsonCol: {stats:{likes:45,dislikes:500}}
   }
-
-
 ```
