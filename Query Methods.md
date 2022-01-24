@@ -23,7 +23,10 @@ public function table(...$table): self
 $builder->table('foo', 'bar', 'baz')->get();
 
 // As multiple calls.
-$builder->table('foo')->from('bar')->from('baz')->from();
+$builder->table('foo')
+    ->from('bar')
+    ->from('baz', 'daz')
+    ->get();
 
 // These would both result in 
 "SELECT * FROM foo, bar, baz"
