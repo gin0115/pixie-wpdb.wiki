@@ -141,7 +141,7 @@ It is possible to create a `Where value inside JSON document doesn't match the o
  * @param mixed[]          $values    Array of values to look for a match in
  * @return static
  */
-public function whereInJson($key, $jsonKey, $operator, $value ): static
+public function whereInJson($key, $jsonKey, $values ): static
 ```
 
 **DB Table**
