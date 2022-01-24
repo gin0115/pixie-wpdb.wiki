@@ -165,8 +165,10 @@ $builder->table('foo')
   1 => {id: 3, name: "Mary", choices: {"data":{"colour":"blue", "flavour":"bacon"}}}
 ```
 
-> Don't forget you can use bindings to help avoid XSS injection
-> `->whereJson('column', ['json','object'], [Bindings::asInt($variable), Bindings::asInt($variable)])`
+> Don't forget you can use bindings to help avoid XSS injection  
+```php
+->whereJson('column', ['json','object'], [Bindings::asInt($variable), Bindings::asInt($variable)])
+```
 ---
 
 # orderByJson()
