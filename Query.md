@@ -284,7 +284,13 @@ QB::table('my_table')
 QB::table('my_table')
     ->orderBy(new Raw('column = %s',['foo']), 'DESC')
 // ORDER BY column = 'foo' DESC
+
+// Order by JSON
+QB::table('my_table')
+    ->orderBy(['jsonData->post_data->upvotes' => 'DESC'])
+    ->orderBy(['jsonData->post_data->downvotes' => 'ASC'])
 ```
+> For more details on orderByJson see the Json docs
 
 ### Multiple Columns
 
