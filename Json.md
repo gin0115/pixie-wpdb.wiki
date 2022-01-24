@@ -66,12 +66,14 @@ public function whereJson($key, $jsonKey, $operator, $value ): static
 ```php
 $builder->table('foo')
     ->whereJson('authorData',['data','author_id'], 12)
+    ->orWhereJson('authorData',['data','author_id'], 24)
     ->get()
 ```
 **Results**
 ```php
   0 => {id: 1, title: "5 Easy Rules Of Tree", authorData: {"data":{"author_id":12, "author_name":"Sam"}}},
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"author_id":12, "author_name":"Sam"}}}
+  1 => {id: 4, title: "The Miracle Of Sponge", authorData: {"data":{"author_id":24, "author_name":"Jane"}}}
 ```
 
 **orWhereJson()** 
