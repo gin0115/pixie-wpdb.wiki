@@ -1,6 +1,8 @@
 # Value Bindings
 Under the hook Pixie WPDB uses WPDB and all queries are passed through WPDB::prepare(). Out of the box, Pixie has no idea what type a value should be treated as. So to help with this we have added `Bindings`, this takes inspiration from how PDO handles this.
 
+**IF YOU CHOOSE NOT TO USE BINDINGS, THE TYPE USED BY WPDBN::prepare() WILL BE ASSUMED BASED ON THE VALUE PASSED**
+
 ```php
 class Binding {}
 ``` 
@@ -14,7 +16,6 @@ $builder->table('foo')->where('id', new Binding($variable, 'string'));
 $builder->table('foo')->where('id', Binding::asString($variable));
 ```
 Either of these would result in following being executed.
-
 ```php
 $statement = $wpdb->prepare( "SELECT * FROM foo WHERE id=%s", [$variable] );
 $results = $wpdb->get_results( $statement );
