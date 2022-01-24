@@ -57,23 +57,23 @@ public function whereJson($key, $jsonKey, $operator, $value ): static
 **DB Table**
 | id      | title | authorData | 
 | ----------- | ----------- |----------- |
-| 1 | 5 Easy Rules Of Tree | {"data":{"author_id":12, "author_name":"Sam"}} |
-| 2 | The Death Of Lard| {"data":{"author_id":42, "author_name":"James"}} |
-| 3 | Is Bacon Still Relevant?| {"data":{"author_id":12, "author_name":"Sam"}} |
-| 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}} |
+| 1 | 5 Easy Rules Of Tree | {"data":{"id":12, "name":"Sam"}} |
+| 2 | The Death Of Lard| {"data":{"id":42, "name":"James"}} |
+| 3 | Is Bacon Still Relevant?| {"data":{"id":12, "name":"Sam"}} |
+| 4 | The Miracle Of Sponge | {"data":{"id":24, "name":"Jane"}} |
 
 **Usage**
 ```php
 $builder->table('foo')
-    ->whereJson('authorData',['data','author_id'], 12)
-    ->orWhereJson('authorData',['data','author_id'], 24)
+    ->whereJson('authorData',['data','id'], 12)
+    ->orWhereJson('authorData',['data','id'], 24)
     ->get()
 ```
 **Results**
 ```php
-  0 => {id: 1, title: "5 Easy Rules Of Tree", authorData: {"data":{"author_id":12, "author_name":"Sam"}}},
-  1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"author_id":12, "author_name":"Sam"}}}
-  1 => {id: 4, title: "The Miracle Of Sponge", authorData: {"data":{"author_id":24, "author_name":"Jane"}}}
+  0 => {id: 1, title: "5 Easy Rules Of Tree", authorData: {"data":{"id":12, "name":"Sam"}}},
+  1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"id":12, "name":"Sam"}}}
+  1 => {id: 4, title: "The Miracle Of Sponge", authorData: {"data":{"id":24, "name":"Jane"}}}
 ```
 
 **orWhereJson()** 
