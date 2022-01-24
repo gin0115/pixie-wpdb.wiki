@@ -1,3 +1,30 @@
+# selectJson
+
+It is possible to 
+
+```php
+/**
+ * @param string|Raw           $column      The Database column holding JSON document  
+ * @param string|string[]|Raw  $jsonColumns Either single column, array of nodes or raw expression  
+ * @param string               $alias       Sets the 'AS Alias'   
+ * @return QueryBuildHandler
+ */
+public function selectJson($column, $jsonColumns, $alias): static
+```
+**DB Table**
+| id      | title | authorData | 
+| ----------- | ----------- |----------- |
+| 1 | 5 Easy Rules Of Tree| {"data":{"author_id":12, "author_name":"Sam"}}|
+| 2 | The Death Of Lard| {"data":{"author_id":42, "author_name":"James"}}|
+| 3 | Is Bacon Still Relevant?| {"data":{"author_id":12, "author_name":"Sam"}}|
+| 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}}|
+**Usage**
+```php
+$builder->table('foo')
+    ->select('id', 'title')
+    ->selectJson('authorData',['data','author_name'], 'author')
+    ->get()
+```
 
 # orderByJson
 
@@ -10,7 +37,7 @@ It is possible to order a query by a single or multiple values. The basic `arrow
  * @param string               $direction   Direction 'ASC' or 'DESC'.   
  * @return QueryBuildHandler
  */
-public function($column, $jsonColumns, $direction='ASC'): static
+public function orderByJson($column, $jsonColumns, $direction='ASC'): static
 ```
 
 **DB Table**
