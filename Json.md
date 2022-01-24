@@ -23,26 +23,23 @@ public function selectJson($column, $jsonColumns, $alias): static
 | 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}}|
 
 **Usage**
-
 ```php
 $builder->table('foo')
     ->select('id', 'title')
     ->selectJson('authorData',['data','author_name'], 'author')
     ->get()
 ```
-
 ```php
   0 => {id: 1, title: "5 Easy Rules Of Tree", author: "Sam"},
   1 => {id: 2, title: "The Death Of Lard", author: "James"},
   2 => {id: 3, title: "Is Bacon Still Relevant?", author: "Sam"},
   3 => {id: 4, title: "The Miracle Of Sponge", author: "Jane"}
 ```
-
 ---
 
 # whereJson()
 
-It is possible to select single values (either inner object/array or just values) from within JSON documents. Like the regular `where()` method, this will join using `AND` .
+It is possible to select single values (either inner object/array or just values) from within JSON documents. Like the regular `where()` method, this will join using `AND`.
 
 ```php
 /**
@@ -55,7 +52,7 @@ It is possible to select single values (either inner object/array or just values
 public function whereJson($key, $jsonKey, $operator, $value ): static
 ```
 
-> It is possible to omit the `$operator` value and it assumed as `=`
+> It is possible to omit the `$operator` value and it assumed as `=`  
 
 **DB Table**
 | id      | title | authorData | 
@@ -66,21 +63,18 @@ public function whereJson($key, $jsonKey, $operator, $value ): static
 | 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}} |
 
 **Usage**
-
 ```php
 $builder->table('foo')
     ->whereJson('authorData',['data','author_id'], 12)
     ->get()
 ```
-
 **Results**
-
 ```php
   0 => {id: 1, title: "5 Easy Rules Of Tree", authorData: {"data":{"author_id":12, "author_name":"Sam"}}},
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"author_id":12, "author_name":"Sam"}}}
 ```
 
-## orWhereJson
+## orWhereJson  
 
 This takes the same values as `whereJson()` but uses `OR` as the joiner. Please see the `WHERE` page for more details.
 ---
@@ -89,7 +83,6 @@ This takes the same values as `whereJson()` but uses `OR` as the joiner. Please 
 
 It is possible to order a query by a single or multiple values. The basic `arrow selectors` will not do any casting of the data value and treat as a basic string value. This can be controlled using the following flags.
   
-
 ```php
 /**
  * @param string|Raw           $column      The Database column holding JSON document  
@@ -108,16 +101,13 @@ public function orderByJson($column, $jsonColumns, $direction='ASC'): static
 | 3 | Words| {"stats":{"likes":85463, "dislikes":785}}|
 | 4 | Examples | {"stats":{"likes":45, "dislikes":14}}|
 **Usage**
-
 ```php
 $builder->table('foo')
     ->orderByJson('metaData',['stats','likes'], 'DESC')
     ->orderByJson('metaData',['stats','dislikes'], 'ASC')
     ->get()
 ```
-
 **Results**
-
 ```php
   0 => {id: 3, string: "Words", jsonCol:{stats:{likes:85463, dislikes:785}}},
   1 => {id: 1, string: "Some Tile", jsonCol: {stats:{likes:450,dislikes:5}}},
