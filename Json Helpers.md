@@ -43,7 +43,7 @@ It is possible to select single values (either inner object/array or just values
 
 ```php
 /**
- * @param string|Raw           $key The database column which holds the JSON value
+ * @param string|Raw          $key The database column which holds the JSON value
  * @param string|Raw|string[] $jsonKey The json key/index to search
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value The value to match to the JSON value
