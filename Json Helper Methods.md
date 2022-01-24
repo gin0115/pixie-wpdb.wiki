@@ -125,10 +125,9 @@ $builder->table('foo')
 
 ---
 
----
 
 # whereInJson()
-> Also includes `orWhereNotJson()`
+> Also includes `orWhereInJson()`
 
 It is possible to create a `Where value inside JSON document doesn't match the operator and value defined.
 
@@ -144,8 +143,6 @@ It is possible to create a `Where value inside JSON document doesn't match the o
  */
 public function whereInJson($key, $jsonKey, $operator, $value ): static
 ```
-
-> It is possible to omit the `$operator` value and it assumed as `=`  
 
 **DB Table**
 | id      | name | choices | 
@@ -168,6 +165,8 @@ $builder->table('foo')
   1 => {id: 3, name: "Mary", choices: {"data":{"colour":"blue", "flavour":"bacon"}}}
 ```
 
+> Don't forget you can use bindings to help avoid XSS injection
+> `->whereJson('column', ['json','object'], [Bindings::asInt($variable), Bindings::asInt($variable)])`
 ---
 
 # orderByJson()
