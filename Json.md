@@ -37,7 +37,7 @@ $builder->table('foo')
 ```
 ---
 
-# whereJson()
+# whereJson() && orWhereJson()
 
 It is possible to select single values (either inner object/array or just values) from within JSON documents. Like the regular `where()` method, this will join using `AND`.
 
