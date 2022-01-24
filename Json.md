@@ -1,6 +1,6 @@
 # selectJson()
 
-It is possible to 
+It is possible to select single values (either inner object/array or just values) from within JSON documents.
 
 ```php
 /**
