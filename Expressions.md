@@ -7,8 +7,18 @@ class Binding {}
 There are 2 ways to use bindings, either creating an instance
 
 ```php 
+// Using new
 $builder->table('foo')->where('id', new Binding($variable, 'string'));
 
-// $query = "SELECT * FROM foo WHERE id=%s"
-// $prepared = wpdb->prepare($query, [$variable]);
+// Using static helper
+$builder->table('foo')->where('id', Binding::asString($variable));
+```
+Either of these would result in following being executed.
+
+```php
+$statement = $wpdb->prepare(
+    "SELECT * FROM foo WHERE id=%s",
+    [$variable]
+);
+$results = $wpdb->get_results($statement);
 ```
