@@ -4,10 +4,12 @@
 It is possible to order a query by a single or multiple values. The basic `arrow selectors` will not do any casting of the data value and treat as a basic string value. This can be controlled using the following flags.
   
 ```php
-@param string|Raw           $column      The Database column holding JSON document  
-@param string|string[]|Raw  $jsonColumns Either single column, array of nodes or raw expression  
-@param string               $direction   Direction 'ASC' or 'DESC'.   
-@return QueryBuildHandler
+ **/
+ * @param string|Raw           $column      The Database column holding JSON document  
+ * @param string|string[]|Raw  $jsonColumns Either single column, array of nodes or raw expression  
+ * @param string               $direction   Direction 'ASC' or 'DESC'.   
+ * @return QueryBuildHandler
+ */
 
 function($column, $jsonColumns, $direction='ASC'): static
 ```
