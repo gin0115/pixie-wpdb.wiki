@@ -15,25 +15,21 @@ public function table(...$table): QueryBuilderHandler
 **Usage**
 ```php
 // Assign multiple tables in a single call
-$builder->table('foo', 'bar', 'baz')->get()
+$builder->table('foo', 'bar', 'baz')->get();
 
 // As multiple calls.
-$builder
-    ->table('foo')
-    ->table('bar')
-    ->table('baz')
-    ->get()
+$builder->table('foo')->table('bar')->table('baz')->get();
 
-  // These would both result in 
-  "SELECT * FROM foo, bar, baz"
+// These would both result in 
+"SELECT * FROM foo, bar, baz"
 
 // With alias
-$builder->table('foo as f')->get()
+$builder->table('foo as f')->get();
 "SELECT * FROM foo as f"
 
 // This also works with defined prefix in connection.
 # with 'p_' as a prefix
-$builder->table('foo as f')->get()
+$builder->table('foo as f')->get();
 "SELECT * FROM p_foo as f"
 ```
 
