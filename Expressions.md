@@ -16,9 +16,6 @@ $builder->table('foo')->where('id', Binding::asString($variable));
 Either of these would result in following being executed.
 
 ```php
-$statement = $wpdb->prepare(
-    "SELECT * FROM foo WHERE id=%s",
-    [$variable]
-);
-$results = $wpdb->get_results($statement);
+$statement = $wpdb->prepare( "SELECT * FROM foo WHERE id=%s", [$variable] );
+$results = $wpdb->get_results( $statement );
 ```
