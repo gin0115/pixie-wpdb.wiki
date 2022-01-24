@@ -1,15 +1,20 @@
 
 
 # table()
+> Also includes `from()`
 
-It is possible to select single values (either inner object/array or just values) from within JSON documents.
+This not only allows for the defining of which table(s) will be the start of our query but also the start of a new query
+
+> **ALL NEW QUERIES MUST START WITH `table()`**
+
+If you wish to add additional tables to the query, please use `from()` which follows the same parameters as `table()`
 
 ```php
 /**
  * @param string|Raw  $table  Each table name used  
  * @return QueryBuildHandler
  */
-public function table(...$table): QueryBuilderHandler
+public function table(...$table): self
 ```
 
 **Usage**
@@ -18,7 +23,7 @@ public function table(...$table): QueryBuilderHandler
 $builder->table('foo', 'bar', 'baz')->get();
 
 // As multiple calls.
-$builder->table('foo')->table('bar')->table('baz')->get();
+$builder->table('foo')->from('bar')->from('baz')->from();
 
 // These would both result in 
 "SELECT * FROM foo, bar, baz"
