@@ -1,4 +1,4 @@
-# selectJson
+# selectJson()
 
 It is possible to 
 
@@ -14,7 +14,7 @@ public function selectJson($column, $jsonColumns, $alias): static
 **DB Table**
 | id      | title | authorData | 
 | ----------- | ----------- |----------- |
-| 1 | 5 Easy Rules Of Tree| {"data":{"author_id":12, "author_name":"Sam"}}|
+| 1 | 5 Easy Rules Of Tree | {"data":{"author_id":12, "author_name":"Sam"}}|
 | 2 | The Death Of Lard| {"data":{"author_id":42, "author_name":"James"}}|
 | 3 | Is Bacon Still Relevant?| {"data":{"author_id":12, "author_name":"Sam"}}|
 | 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}}|
@@ -25,8 +25,14 @@ $builder->table('foo')
     ->selectJson('authorData',['data','author_name'], 'author')
     ->get()
 ```
+```php
+  0 => {id: 1, title: "5 Easy Rules Of Tree", author: "Sam"},
+  1 => {id: 2, title: "The Death Of Lard", author: "James"},
+  2 => {id: 3, title: "Is Bacon Still Relevant?", author: "Sam"},
+  3 => {id: 4, title: "The Miracle Of Sponge", author: "Jane"}
+```
 
-# orderByJson
+# orderByJson()
 
 It is possible to order a query by a single or multiple values. The basic `arrow selectors` will not do any casting of the data value and treat as a basic string value. This can be controlled using the following flags.
   
