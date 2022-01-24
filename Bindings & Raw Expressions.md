@@ -19,3 +19,5 @@ Either of these would result in following being executed.
 $statement = $wpdb->prepare( "SELECT * FROM foo WHERE id=%s", [$variable] );
 $results = $wpdb->get_results( $statement );
 ```
+
+**Static Methods**
