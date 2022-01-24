@@ -55,10 +55,10 @@ public function whereJson($key, $jsonKey, $operator, $value ): static
 **DB Table**
 | id      | title | authorData | 
 | ----------- | ----------- |----------- |
-| 1 | 5 Easy Rules Of Tree | {"data":{"author_id":12, "author_name":"Sam"}}|
-| 2 | The Death Of Lard| {"data":{"author_id":42, "author_name":"James"}}|
-| 3 | Is Bacon Still Relevant?| {"data":{"author_id":12, "author_name":"Sam"}}|
-| 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}}|
+| 1 | 5 Easy Rules Of Tree | {"data":{"author_id":12, "author_name":"Sam"}} |
+| 2 | The Death Of Lard| {"data":{"author_id":42, "author_name":"James"}} |
+| 3 | Is Bacon Still Relevant?| {"data":{"author_id":12, "author_name":"Sam"}} |
+| 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}} |
 **Usage**
 ```php
 $builder->table('foo')
