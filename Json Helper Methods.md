@@ -35,6 +35,7 @@ $builder->table('foo')
   2 => {id: 3, title: "Is Bacon Still Relevant?", author: "Sam"},
   3 => {id: 4, title: "The Miracle Of Sponge", author: "Jane"}
 ```
+
 ---
 
 # whereJson()
@@ -48,7 +49,7 @@ It is possible to select single values (either inner object/array or just values
 ```php
 /**
  * @param string|Raw          $key      The database column which holds the JSON value
- * @param string|Raw|string[] $jsonKey  The json key/index to search
+ * @param string|string[]|Raw $jsonKey  The json key/index to search
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value    The value to match to the JSON value
  * @return static
@@ -79,6 +80,7 @@ $builder->table('foo')
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"id":12, "name":"Sam"}}}
   2 => {id: 4, title: "The Miracle Of Sponge", authorData: {"data":{"id":24, "name":"Jane"}}}
 ```
+
 ---
 
 # whereNotJson()
@@ -92,7 +94,7 @@ It is possible to create a `Where value inside JSON document doesn't match the o
 ```php
 /**
  * @param string|Raw          $key      The database column which holds the JSON value
- * @param string|Raw|string[] $jsonKey  The json key/index to search
+ * @param string|string[]|Raw $jsonKey  The json key/index to search
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value    The value to match to the JSON value
  * @return static
@@ -124,7 +126,6 @@ $builder->table('foo')
 ```
 
 ---
-
 
 # whereInJson()
 > Also includes `orWhereInJson()`
@@ -169,6 +170,54 @@ $builder->table('foo')
 ```php
 ->whereJson('column', ['json','object'], [Bindings::asString($variable1), Bindings::asString($variable2)]);
 ```
+
+---
+
+# whereBetweenJson()
+> Also includes `orWhereBetweenJson()`
+
+It is possible to create a `Where value inside JSON document doesn't match the operator and value defined.
+
+* **whereBetweenJson()** - joins multiple whereBetweenJson Statements with 'AND'
+* **orWhereBetweenJson()** - joins multiple whereBetweenJson Statements with 'OR'
+
+```php
+/**
+ * @param string|Raw          $key       The database column which holds the JSON value
+ * @param string|string[]|Raw $jsonKey   The json key/index to search
+ * @param int|float|Raw       $valueFrom The min value
+ * @param int|float|Raw       $valueTo   The max value
+ * @return static
+ */
+public function whereBetweenJson($key, $jsonKey, $valueFrom, $valueTo ): static
+```
+
+**DB Table**
+| id      | name | results | 
+| ----------- | ----------- |----------- |
+| 1 | Glynn | {"data":{"step1":2, "step2":8}} |
+| 2 | Oliver| {"data":{"step1":4, "step2":3}} |
+| 3 | Dexter| {"data":{"step1":3, "step2":2}} |
+| 4 | Mary | {"data":{"step1":9, "step2":7}} |
+
+**Usage**
+```php
+$builder->table('foo')
+    ->whereBetweenJson('choices',['data','step1'], 7, 9)
+    ->orWhereBetweenJson('choices',['data','step2'], 7, 9)
+    ->get()
+```
+**Results**
+```php
+  0 => {id: 1, name: "Dexter", choices: {"data":{"step1":"green", "flavour":"cream"}}},
+  1 => {id: 3, name: "Mary", choices: {"data":{"step1":"blue", "flavour":"bacon"}}}
+```
+
+> ❗ Don't forget you can use bindings to help avoid XSS injection  
+```php
+->whereJson('column', ['json','object'], [Bindings::asString($variable1), Bindings::asString($variable2)]);
+```
+
 ---
 
 # orderByJson()
