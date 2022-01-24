@@ -137,8 +137,8 @@ It is possible to create a `Where value inside JSON document doesn't match the o
 ```php
 /**
  * @param string|Raw          $key      The database column which holds the JSON value
- * @param string|Raw|string[] $jsonKey  The json key/index to search
- * @param mixed[]          $values    Array of values to look for a match in
+ * @param string|string[]|Raw $jsonKey  The json key/index to search
+ * @param mixed[]             $values    Array of values to look for a match in
  * @return static
  */
 public function whereInJson($key, $jsonKey, $values ): static
