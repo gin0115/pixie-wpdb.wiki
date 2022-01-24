@@ -290,7 +290,7 @@ QB::table('my_table')
     ->orderBy(['jsonData->post_data->upvotes' => 'DESC'])
     ->orderBy(['jsonData->post_data->downvotes' => 'ASC'])
 ```
-> For more details on orderByJson see the Json docs
+> Additional `orderByJson()` docs can be [found here](https://github.com/gin0115/pixie-wpdb/wiki/Json#order-by-json)
 
 ### Multiple Columns
 
