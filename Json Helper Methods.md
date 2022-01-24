@@ -162,8 +162,8 @@ $builder->table('foo')
 ```
 **Results**
 ```php
-  0 => {id: 1, name: "Dexter", choices: {"data":{"colour":"green", "flavour":"cream"}}},
-  1 => {id: 3, name: "Mary", choices: {"data":{"colour":"blue", "flavour":"bacon"}}}
+  0 => {id: 3, name: "Dexter", choices: {"data":{"colour":"green", "flavour":"cream"}}},
+  1 => {id: 4, name: "Mary", choices: {"data":{"colour":"blue", "flavour":"bacon"}}}
 ```
 
 > ❗ Don't forget you can use bindings to help avoid XSS injection  
@@ -209,14 +209,10 @@ $builder->table('foo')
 ```
 **Results**
 ```php
-  0 => {id: 1, name: "Dexter", choices: {"data":{"step1":"green", "flavour":"cream"}}},
-  1 => {id: 3, name: "Mary", choices: {"data":{"step1":"blue", "flavour":"bacon"}}}
+  0 => {id: 1, name: "Glynn", results: {"data":{"step1":2, "step2":8}}},
+  1 => {id: 4, name: "Mary", results:  {"data":{"step1":9, "step2":7}}}
 ```
 
-> ❗ Don't forget you can use bindings to help avoid XSS injection  
-```php
-->whereJson('column', ['json','object'], [Bindings::asString($variable1), Bindings::asString($variable2)]);
-```
 
 ---
 
