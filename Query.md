@@ -260,7 +260,7 @@ $user = QB::table('players')->findOrFail(45, 'player_id');
 
 Unlike the regular `find()` , this will throw an exception if no result found.
 
-# Order & Group By
+# Order By & Group
 
 You can group and order by a mixture of values
 
@@ -284,6 +284,22 @@ QB::table('my_table')
 QB::table('my_table')
     ->orderBy(new Raw('column = %s',['foo']), 'DESC')
 // ORDER BY column = 'foo' DESC
+```
+
+
+### Multiple Columns
+
+```php
+// ASC Direction by default.
+$results = QB::table('my_table')
+    ->orderBy(['points','goals']);
+    
+// This allows adding additional sorting rules conditionally.
+$query = QB::table('my_table')->orderBy('points', 'DESC');
+if( 1==1 ){
+    $query->orderBy('goals', 'DESC');
+}
+$results = $query->get();
 
 // Order by JSON
 QB::table('my_table')
@@ -292,25 +308,7 @@ QB::table('my_table')
 ```
 > Additional `orderByJson()` docs can be [found here](Json#order-by-json)
 
-### Multiple Columns
+## Group
 
-```php
-// ASC Direction by default.
-$results = QB::table('my_table')
-    ->orderBy(['points','goals']);
-```
-
-This would sort by points, then by goals. 
-
-```php
-
-$query = QB::table('my_table')->orderBy('points', 'DESC');
-if(1==1){
-    $query->orderBy('goals', 'DESC');
-}
-$results = $query->get();
-```
-
-This allows adding additional sorting rules conditionally.
 
 # Offset & Limit
