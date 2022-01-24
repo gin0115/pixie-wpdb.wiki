@@ -1,5 +1,7 @@
 Along side the ability to traverse and work with JSON documents using the Laravel style _arrow selectors_. We also have a collection of JSON helper methods, these allow for more complex functionality, while increasing readability.
 
+> All of these methods are part of the main `QueryBuilderHandler` instance and can be used in the same manor of the none JSON versions of these methods.
+
 # selectJson()
 
 It is possible to select single values (either inner object/array or just values) from within JSON documents.
@@ -11,7 +13,7 @@ It is possible to select single values (either inner object/array or just values
  * @param string               $alias       Sets the 'AS Alias'   
  * @return QueryBuildHandler
  */
-public function selectJson($column, $jsonColumns, $alias): static
+public function selectJson($column, $jsonColumns, $alias): QueryBuilderHandler
 ```
 
 **DB Table**
@@ -52,9 +54,9 @@ It is possible to select single values (either inner object/array or just values
  * @param string|string[]|Raw $jsonKey  The json key/index to search
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value    The value to match to the JSON value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereJson($key, $jsonKey, $operator, $value ): static
+public function whereJson($key, $jsonKey, $operator, $value ): QueryBuilderHandler
 ```
 
 > It is possible to omit the `$operator` value and it assumed as `=`  
@@ -97,9 +99,9 @@ It is possible to create a `Where value inside JSON document doesn't match the o
  * @param string|string[]|Raw $jsonKey  The json key/index to search
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value    The value to match to the JSON value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereNotJson($key, $jsonKey, $operator, $value ): static
+public function whereNotJson($key, $jsonKey, $operator, $value ): QueryBuilderHandler
 ```
 
 > It is possible to omit the `$operator` value and it assumed as `=`  
@@ -140,9 +142,9 @@ It is possible to create a `Where value inside JSON document doesn't match the o
  * @param string|Raw          $key      The database column which holds the JSON value
  * @param string|string[]|Raw $jsonKey  The json key/index to search
  * @param mixed[]             $values    Array of values to look for a match in
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereInJson($key, $jsonKey, $values ): static
+public function whereInJson($key, $jsonKey, $values ): QueryBuilderHandler
 ```
 
 **DB Table**
@@ -173,6 +175,49 @@ $builder->table('foo')
 
 ---
 
+# whereNotInJson()
+> Also includes `orWhereNotInJson()`
+
+It is possible to create a `Where value inside JSON document doesn't match the operator and value defined.
+
+* **whereNotInJson()** - joins multiple WhereNotInJson Statements with 'AND'
+* **orWhereNotInJson()** - joins multiple WhereNotInJson Statements with 'OR'
+
+```php
+/**
+ * @param string|Raw          $key      The database column which holds the JSON value
+ * @param string|string[]|Raw $jsonKey  The json key/index to search
+ * @param mixed[]             $values    Array of values to look for a match NOT in
+ * @return QueryBuilderHandler
+ */
+public function whereNotInJson($key, $jsonKey, $values ): QueryBuilderHandler
+```
+
+**DB Table**
+| id      | name | choices | 
+| ----------- | ----------- |----------- |
+| 1 | Glynn | {"data":{"colour":"red", "flavour":"apple"}} |
+| 2 | Oliver| {"data":{"colour":"red", "flavour":"berry"}} |
+| 3 | Dexter| {"data":{"colour":"green", "flavour":"cream"}} |
+| 4 | Mary | {"data":{"colour":"blue", "flavour":"bacon"}} |
+
+**Usage**
+```php
+$builder->table('foo')
+    ->whereNotInJson('choices',['data','colour'], ['green', 'yellow'])
+    ->orWhereNotInJson('choices',['data','flavour'], ['bacon', 'cheese', 'pear'])
+    ->get()
+```
+**Results**
+```php
+  0 => {id: 1, name: "Glynn", choices: {"colour":"red", "flavour":"apple"}}},
+  1 => {id: 2, name: "Oliver", choices: {"data":{"colour":"red", "flavour":"berry"}}}
+```
+
+
+
+---
+
 # whereBetweenJson()
 > Also includes `orWhereBetweenJson()`
 
@@ -187,9 +232,9 @@ It is possible to create a `Where value inside JSON document doesn't match the o
  * @param string|string[]|Raw $jsonKey   The json key/index to search
  * @param int|float|Raw       $valueFrom The min value
  * @param int|float|Raw       $valueTo   The max value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereBetweenJson($key, $jsonKey, $valueFrom, $valueTo ): static
+public function whereBetweenJson($key, $jsonKey, $valueFrom, $valueTo ): QueryBuilderHandler
 ```
 
 **DB Table**
@@ -213,7 +258,6 @@ $builder->table('foo')
   1 => {id: 4, name: "Mary", results:  {"data":{"step1":9, "step2":7}}}
 ```
 
-
 ---
 
 # orderByJson()
@@ -227,7 +271,7 @@ It is possible to order a query by a single or multiple values. The basic `arrow
  * @param string               $direction   Direction 'ASC' or 'DESC'.   
  * @return QueryBuildHandler
  */
-public function orderByJson($column, $jsonColumns, $direction='ASC'): static
+public function orderByJson($column, $jsonColumns, $direction='ASC'): QueryBuilderHandler
 ```
 
 **DB Table**
