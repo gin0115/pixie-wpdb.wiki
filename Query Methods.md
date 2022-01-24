@@ -29,7 +29,7 @@ $builder->table('foo')
     ->get();
 
 // These would both result in 
-"SELECT * FROM foo, bar, baz"
+"SELECT * FROM foo, bar, baz, 'daz'"
 
 // With table alias
 $builder->table('foo AS f')->get();
