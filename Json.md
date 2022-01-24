@@ -74,7 +74,7 @@ $builder->table('foo')
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"author_id":12, "author_name":"Sam"}}}
 ```
 
-## orWhereJson()  
+** orWhereJson() ** 
 
 This takes the same values as `whereJson()` but uses `OR` as the joiner. Please see the `WHERE` page for more details.  
 
