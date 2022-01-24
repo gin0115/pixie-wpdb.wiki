@@ -20,4 +20,9 @@ $statement = $wpdb->prepare( "SELECT * FROM foo WHERE id=%s", [$variable] );
 $results = $wpdb->get_results( $statement );
 ```
 
+**Types**
+| static method      | type (string) | type (constant) | placeholder |
+| ----------- | ----------- |----------- |----------- |
+| `asString` | `string` | `Bindings::STRING` | `%s`|
+
 **Static Methods**
