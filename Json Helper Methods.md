@@ -39,7 +39,10 @@ $builder->table('foo')
 
 # whereJson() & orWhereJson()
 
-It is possible to select single values (either inner object/array or just values) from within JSON documents. Like the regular `where()` method, this will join using `AND`.
+It is possible to select single values (either inner object/array or just values) from within JSON documents. 
+
+**whereJson()** - joins multiple Where Statements with 'AND'
+**orWhereJson()** - joins multiple Where Statements with 'OR'
 
 ```php
 /**
@@ -75,10 +78,6 @@ $builder->table('foo')
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"id":12, "name":"Sam"}}}
   2 => {id: 4, title: "The Miracle Of Sponge", authorData: {"data":{"id":24, "name":"Jane"}}}
 ```
-
-**orWhereJson()** 
-
-This takes the same values as `whereJson()` but uses `OR` as the joiner. Please see the `WHERE` page for more details.  
 
 ---
 
