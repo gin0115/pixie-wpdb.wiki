@@ -41,8 +41,8 @@ $builder->table('foo')
 
 It is possible to select single values (either inner object/array or just values) from within JSON documents. 
 
-**whereJson()** - joins multiple Where Statements with 'AND'
-**orWhereJson()** - joins multiple Where Statements with 'OR'
+* **whereJson()** - joins multiple Where Statements with 'AND'
+* **orWhereJson()** - joins multiple Where Statements with 'OR'
 
 ```php
 /**
