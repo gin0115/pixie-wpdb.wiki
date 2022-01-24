@@ -21,6 +21,8 @@ It is possible to order a query by a single or multiple values. The basic `arrow
 $builder
     ->orderByJson('metaData',['stats','likes'], 'DESC')
     ->orderByJson('metaData',['stats','dislikes'], 'ASC')
+```
+```php
 // Results
   0 => {
     "id": "3",
