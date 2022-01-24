@@ -10,8 +10,7 @@ It is possible to order a query by a single or multiple values. The basic `arrow
  * @param string               $direction   Direction 'ASC' or 'DESC'.   
  * @return QueryBuildHandler
  */
-
-function($column, $jsonColumns, $direction='ASC'): static
+public function($column, $jsonColumns, $direction='ASC'): static
 ```
 
 **DB Table**
