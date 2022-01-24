@@ -1,3 +1,5 @@
+Along side the ability to traverse and work with JSON documents using the Laravel style _arrow selectors_. We also have a collection of JSON helper methods, these allow for more complex functionality, while increasing readability.
+
 # selectJson()
 
 It is possible to select single values (either inner object/array or just values) from within JSON documents.
