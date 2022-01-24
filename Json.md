@@ -20,9 +20,10 @@ It is possible to order a query by a single or multiple values. The basic `arrow
 | 4 | Examples | {"stats":{"likes":45, "dislikes":14}}|
 **Usage**
 ```php
-$builder
+$builder->table('foo')
     ->orderByJson('metaData',['stats','likes'], 'DESC')
     ->orderByJson('metaData',['stats','dislikes'], 'ASC')
+    ->get()
 ```
 **Results**
 ```php
