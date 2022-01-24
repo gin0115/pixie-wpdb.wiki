@@ -76,7 +76,8 @@ $builder->table('foo')
 
 ## orWhereJson  
 
-This takes the same values as `whereJson()` but uses `OR` as the joiner. Please see the `WHERE` page for more details.
+This takes the same values as `whereJson()` but uses `OR` as the joiner. Please see the `WHERE` page for more details.  
+
 ---
 
 # orderByJson()
