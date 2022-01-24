@@ -97,7 +97,7 @@ It is possible to create a `Where value inside JSON document doesn't match the o
  * @param mixed|null          $value    The value to match to the JSON value
  * @return static
  */
-public function whereJson($key, $jsonKey, $operator, $value ): static
+public function whereNotJson($key, $jsonKey, $operator, $value ): static
 ```
 
 > It is possible to omit the `$operator` value and it assumed as `=`  
@@ -121,6 +121,51 @@ $builder->table('foo')
 ```php
   0 => {id: 1, title: "5 Easy Rules Of Tree", authorData: {"data":{"id":12, "name":"Sam"}}},
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"id":12, "name":"Sam"}}}
+```
+
+---
+
+---
+
+# whereInJson()
+> Also includes `orWhereNotJson()`
+
+It is possible to create a `Where value inside JSON document doesn't match the operator and value defined.
+
+* **whereInJson()** - joins multiple WhereInJson Statements with 'AND'
+* **orWhereInJson()** - joins multiple WhereInJson Statements with 'OR'
+
+```php
+/**
+ * @param string|Raw          $key      The database column which holds the JSON value
+ * @param string|Raw|string[] $jsonKey  The json key/index to search
+ * @param mixed[]          $values    Array of values to look for a match in
+ * @return static
+ */
+public function whereInJson($key, $jsonKey, $operator, $value ): static
+```
+
+> It is possible to omit the `$operator` value and it assumed as `=`  
+
+**DB Table**
+| id      | name | choices | 
+| ----------- | ----------- |----------- |
+| 1 | Glynn | {"data":{"colour":"red", "flavour":"apple"}} |
+| 2 | Oliver| {"data":{"colour":"red", "flavour":"berry"}} |
+| 3 | Dexter| {"data":{"colour":"green", "flavour":"cream"}} |
+| 4 | Mary | {"data":{"colour":"blue", "flavour":"bacon"}} |
+
+**Usage**
+```php
+$builder->table('foo')
+    ->whereInJson('choices',['data','colour'], ['green', 'yellow'])
+    ->orWhereInJson('choices',['data','flavour'], ['bacon', 'cheese', 'pear'])
+    ->get()
+```
+**Results**
+```php
+  0 => {id: 1, name: "Dexter", choices: {"data":{"colour":"green", "flavour":"cream"}}},
+  1 => {id: 3, name: "Mary", choices: {"data":{"colour":"blue", "flavour":"bacon"}}}
 ```
 
 ---
