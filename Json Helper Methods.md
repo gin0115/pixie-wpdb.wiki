@@ -78,6 +78,48 @@ $builder->table('foo')
   1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"id":12, "name":"Sam"}}}
   2 => {id: 4, title: "The Miracle Of Sponge", authorData: {"data":{"id":24, "name":"Jane"}}}
 ```
+---
+
+# whereNotJson() & orWhereNotJson()
+
+It is possible to create a `Where value inside JSON document doesn't match the operator and value defined.
+
+* **whereNotJson()** - joins multiple Where Statements with 'AND'
+* **orWhereNotJson()** - joins multiple Where Statements with 'OR'
+
+```php
+/**
+ * @param string|Raw          $key      The database column which holds the JSON value
+ * @param string|Raw|string[] $jsonKey  The json key/index to search
+ * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
+ * @param mixed|null          $value    The value to match to the JSON value
+ * @return static
+ */
+public function whereJson($key, $jsonKey, $operator, $value ): static
+```
+
+> It is possible to omit the `$operator` value and it assumed as `=`  
+
+**DB Table**
+| id      | title | authorData | 
+| ----------- | ----------- |----------- |
+| 1 | 5 Easy Rules Of Tree | {"data":{"id":12, "name":"Sam"}} |
+| 2 | The Death Of Lard| {"data":{"id":42, "name":"James"}} |
+| 3 | Is Bacon Still Relevant?| {"data":{"id":12, "name":"Sam"}} |
+| 4 | The Miracle Of Sponge | {"data":{"id":24, "name":"Jane"}} |
+
+**Usage**
+```php
+$builder->table('foo')
+    ->whereNotJson('authorData',['data','id'], 24)
+    ->orWhereNotJson('authorData',['data','id'], 42)
+    ->get()
+```
+**Results**
+```php
+  0 => {id: 1, title: "5 Easy Rules Of Tree", authorData: {"data":{"id":12, "name":"Sam"}}},
+  1 => {id: 3, title: "Is Bacon Still Relevant?", authorData: {"data":{"id":12, "name":"Sam"}}}
+```
 
 ---
 
