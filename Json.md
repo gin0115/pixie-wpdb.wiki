@@ -33,6 +33,42 @@ $builder->table('foo')
   2 => {id: 3, title: "Is Bacon Still Relevant?", author: "Sam"},
   3 => {id: 4, title: "The Miracle Of Sponge", author: "Jane"}
 ```
+---
+
+# selectJson()
+
+It is possible to select single values (either inner object/array or just values) from within JSON documents.
+
+```php
+/**
+ * @param string|Raw           $column      The Database column holding JSON document  
+ * @param string|string[]|Raw  $jsonColumns Either single column, array of nodes or raw expression  
+ * @param string               $alias       Sets the 'AS Alias'   
+ * @return QueryBuildHandler
+ */
+public function selectJson($column, $jsonColumns, $alias): static
+```
+**DB Table**
+| id      | title | authorData | 
+| ----------- | ----------- |----------- |
+| 1 | 5 Easy Rules Of Tree | {"data":{"author_id":12, "author_name":"Sam"}}|
+| 2 | The Death Of Lard| {"data":{"author_id":42, "author_name":"James"}}|
+| 3 | Is Bacon Still Relevant?| {"data":{"author_id":12, "author_name":"Sam"}}|
+| 4 | The Miracle Of Sponge | {"data":{"author_id":24, "author_name":"Jane"}}|
+**Usage**
+```php
+$builder->table('foo')
+    ->select('id', 'title')
+    ->selectJson('authorData',['data','author_name'], 'author')
+    ->get()
+```
+```php
+  0 => {id: 1, title: "5 Easy Rules Of Tree", author: "Sam"},
+  1 => {id: 2, title: "The Death Of Lard", author: "James"},
+  2 => {id: 3, title: "Is Bacon Still Relevant?", author: "Sam"},
+  3 => {id: 4, title: "The Miracle Of Sponge", author: "Jane"}
+```
+---
 
 # orderByJson()
 
