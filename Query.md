@@ -61,26 +61,6 @@ This would generate the follow query
 SELECT COUNT(*) AS field FROM (SELECT * FROM table WHERE col = 'a' ) as count
 ```
 
-## Sub Queries
-
-It is also possible to create a sub query to use as the "table".
-
-```php
-// Create an instance of a builder (static method not suitable)
-$builder = new QueryBuilderHandler();
-
-// Create the sub query
-$sub_query = $builder
-    ->table( 'table' )
-    ->where( 'col', Binding::string( 'a' ) );
-
-// Put it all together
-$count = $builder
-    ->table( $builder->subQuery( $sub_query, 'count' ) )
-    ->select( Raw::val( 'COUNT(*) AS field' ) )
-    ->first();
-```    
-
 # Select
 ```PHP
 $query = QB::table( 'my_table' )->select( '*' );

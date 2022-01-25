@@ -282,3 +282,59 @@ $min = QB::table('players')
     ->sum('scored');
 // 12 + 34 + 11 = 57
 ```
+---
+# offset()
+
+# limit()
+
+---
+
+# orderBy()
+
+It is possible to order the results by single or multiple columns in either direction. 
+
+**Single Column**
+
+```php
+// ASC Direction by default.
+QB::table('my_table')
+    ->orderBy('created_at');
+
+// You can change direction using.
+QB::table('my_table')
+    ->orderBy(['created_at' => 'DESC'])
+
+// If you wish to use a Raw expression, you can set the direction using the
+// default direction.
+QB::table('my_table')
+    ->orderBy(new Raw('column = %s',['foo']), 'DESC')
+// ORDER BY column = 'foo' DESC
+```
+
+ **Multiple Columns**
+
+```php
+// ASC Direction by default.
+$results = QB::table('my_table')
+    ->orderBy(['points','goals']);
+    
+// This allows adding additional sorting rules conditionally.
+$query = QB::table('my_table')->orderBy('points', 'DESC');
+if( 1==1 ){
+    $query->orderBy('goals', 'DESC');
+}
+$results = $query->get();
+
+// Order by JSON
+QB::table('my_table')
+    ->orderBy(['jsonData->post_data->upvotes' => 'DESC'])
+    ->orderBy(['jsonData->post_data->downvotes' => 'ASC'])
+```
+> Additional `orderByJson()` docs can be [found here](Json#order-by-json)
+
+# group()
+
+# having()
+
+
+
