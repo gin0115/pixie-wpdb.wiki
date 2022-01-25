@@ -40,6 +40,6 @@ If we get the following data from a query
 ```
 When this is populated to the model, the following will happen.
 * FooModel object is created
-* id will be set using `FooModel::setId($row->id) `
+* id will be set using `$modelInstance->setId($row->id) `
 * someValue will be set using `$modelInstance->someValue = $row->someValue`
-* someJson will be set using `FooModel::setSomeJson($row->someJson) `
+* someJson will be set using `$modelInstance->setSomeJson($row->someJson) `
