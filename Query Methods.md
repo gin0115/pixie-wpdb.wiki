@@ -338,12 +338,12 @@ QB::table('my_table')
 
 # where()
 
-It is possible to define a where condition as part of a query. Basic syntax is `(fieldname, operator, value)`, if you give two parameters then = operator is assumed. So where`('name', 'usman')` and where`('name', '=', 'usman')` is the same.
+It is possible to define a where condition as part of a query. Basic syntax is `(fieldname, operator, value)`, if you give two parameters then = operator is assumed. So where`('name', 'Glynn')` and where`('name', '=', 'Glynn')` is the same.
 
 ```php
 /**
- * @param string|Raw $key
- * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param string|Raw        $key       The field key to use to match
+ * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
  * @return static
  */
@@ -379,8 +379,8 @@ The same as `where()` but uses `OR` as it joiner.
 
 ```php
 /**
- * @param string|Raw $key
- * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param string|Raw        $key       The field key to use to match
+ * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
  * @return static
  */
