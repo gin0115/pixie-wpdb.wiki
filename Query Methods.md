@@ -409,7 +409,60 @@ QB::table('players')
 
 # whereNot()
 
+Helps to apply `WHERE NOT` to the query.
+```php
+/**
+ * @param string|Raw        $key       The field key to use to match
+ * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
+ * @param mixed $value
+ * @return static
+ */
+public function whereNot($key, $operator, $value ): self
+```
+**Usage**
+```PHP
+// Simple where without operator
+QB::table('players')->whereNot('team',  'Team A')->get();
+// SELECT * FROM players WHERE NOT team = 'Team A';
+
+// Simple where with operator
+QB::table('players')->whereNot('team', '<>', 'Team B')->get();
+// SELECT * FROM players WHERE NOT team <> 'Team B';
+
+// Simple where using JSON arrow selectors
+QB::table('players')->where('column->keyA->keyB', 'foo')->get();
+```
+
 ## orWhereNot()
+
+The same as `where()` but uses `OR` as it joiner. 
+
+```php
+/**
+ * @param string|Raw        $key       The field key to use to match
+ * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
+ * @param mixed $value
+ * @return static
+ */
+public function orWhereNot($key, $operator, $value ): self
+```
+**Usage**
+```php
+// As mentioned above, the first where statements joiner is ignored, so use where first
+QB::table('players')
+    ->whereNot('team',  'Team A')
+    ->orWhereNot('team',  'Team B')
+    ->get();
+// SELECT * FROM players WHERE NOT team = 'Team A' OR NOT team = 'Team B';
+
+// Remember to use BINDINGS if the value comes from any remote source (REST, Database or User Input)
+
+QB::table('players')
+    ->whereNot('team',  'Team A')
+    ->orWhereNot('team',  Binding::asString($userInput)) // Assuming $userInput = 'Team C' 
+    ->get();
+//SELECT * FROM players WHERE NOT team = 'Team A' OR NOT team = 'Team C';
+```
 
 # whereNull()
 
