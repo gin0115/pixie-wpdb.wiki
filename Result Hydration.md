@@ -8,6 +8,8 @@ class FooModel {
     protected string $someJson;
 
     public function setId($id): void {
+        // This just gives a little protected from being called again
+        // faux readonly
         if(null !== $this->id){
             throw new Exception("The id can not be reset");
         }
@@ -15,6 +17,8 @@ class FooModel {
     }
 
     public function setSomeJson($someJson): void {
+        // This just gives a little protected from being called again
+        // faux readonly
         if(null !== $this->someJson){
             throw new Exception("The JSON can not be reset");
         }
