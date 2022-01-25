@@ -1,5 +1,12 @@
 # Model Example
 
+## Setting Values
+When we come to set values, there is a small flow the `Hydrator` follows.
+* First it will check if `PSR12` setter exists `setColumnName` this will add `set` to the start of the property name and capitalise the first char `myVal` would become `setMyVal()`
+* Second we check if an underscored setter exists, this adds `set_` to the start of the property `myVal` would become `set_myVal()`
+* Finally we just set as a public property, if it doesnt exist it will be added as a dynamic property (which should be avoided)
+* You can handle all possibilities with the magic `__set()` method.
+
 ```php 
 class FooModel {
 
