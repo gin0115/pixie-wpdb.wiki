@@ -370,7 +370,7 @@ QB::table('players')
 ```
 > The first WHERE conditions `joiner` is ignored in final query. 
 
-# orWhere()
+## orWhere()
 
 The same as `where()` but uses `OR` as it joiner. 
 
