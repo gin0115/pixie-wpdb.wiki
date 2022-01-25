@@ -168,3 +168,7 @@ $user = QB::table('users')->findAll(12);
 $user = QB::table('users')->findAll(12, 'userId');
 "SELECT * FROM users WHERE userId = 12"
 ```
+
+## findOrFail()
+
+A version of `find()` that will throw an exception if no result found.
