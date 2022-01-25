@@ -6,7 +6,7 @@ When we come to set values, there is a small flow the `Hydrator` follows.
 * Finally we just set as a public property, if it doesnt exist it will be added as a dynamic property (which should be avoided)
 * You can handle all possibilities with the magic `__set()` method.
 
-# Model Example
+## Model Example
 
 ```php 
 class FooModel {
@@ -24,7 +24,7 @@ class FooModel {
         $this->id = $id;
     }
 
-    public function setSomeJson($someJson): void {
+    public function set_someJson($someJson): void {
         // This just gives a little protected from being called again
         // faux readonly
         if(null !== $this->someJson){
@@ -42,4 +42,4 @@ When this is populated to the model, the following will happen.
 * FooModel object is created
 * id will be set using `$modelInstance->setId($row->id) `
 * someValue will be set using `$modelInstance->someValue = $row->someValue`
-* someJson will be set using `$modelInstance->setSomeJson($row->someJson) `
+* someJson will be set using `$modelInstance->set_someJson($row->someJson) `
