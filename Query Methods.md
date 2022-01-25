@@ -173,52 +173,113 @@ $user = QB::table('users')->findAll(12, 'userId');
 
 A version of `find()` that will throw an exception if no result found.
 
+---
+
 # count()
 
 This will return a count of the number of row returned by the query.
+
+```php
+/**
+ * @param string $field
+ * @return int
+ */
+public function count(string $field = '*'): int
+```
+> If you pass a different field, it must either be a field that is defined in the query  
+
+**Data**
+| id | name | team | scored | played |
+| ----------- | ----------- |----------- |----------- |----------- |
+| 1 | Jon | Team A | 12 | 2 |
+| 2 | Sam | Team A | 34 | 5 |
+| 3 | Dave | Team B | 12 | 7 |
+| 4 | Mike | Team B | 23 | 12 |
+| 5 | James | Team A | 11 | 15 |
+| 4 | Dexter | Team B | 9 | 5 |
+
+**Usage**
 ```PHP
-$query = QB::table('my_table')->where('name', '=', 'Sana');
-$query->count();
+$playerCount = $query = QB::table('players')
+    ->where('team', '=', 'Team A')
+    ->count();
+// 3
 ```
 
 
 ## average()
+Would return the average over the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
 
+```php
+/**
+ * @param string $field
+ * @return float
+ */
+public function average(string $field): float
+```
+**Usage**
 ```PHP
 $avg = QB::table('players')
-    ->select('team','goals')
-    ->where('team', '=', 'united')
-    ->average('goals');
+    ->select('team','scored')
+    ->where('team', 'Team B')
+    ->average('scored');
+// 12 + 23 + 9 = 44 | 44 / 3 = 14.66666
 ```
 
-Would return the average number of goals scored for each player. Passing a field which doest exist will result in an exception being thrown.
+
 
 ## min()
+Returns the lowest value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
 
+```php
+/**
+ * @param string $field
+ * @return float
+ */
+public function min(string $field): float
+```
+**Usage**
 ```PHP
-$min = QB::table('order_items')
-    ->where('sku', '=', 'foo')
-    ->min('qty');
+$min = QB::table('players')
+    ->where('played', '>', 6)
+    ->min('scored');
+// 3:12, 4:23, 5:11 = 11
 ```
 
-Would return the lowest qty from any order item with a sku of foo
 
 ## max()
 
+Returns the highest value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
+
+```php
+/**
+ * @param string $field
+ * @return float
+ */
+public function max(string $field): float
+```
+**Usage**
 ```PHP
-$min = QB::table('order_items')
-    ->where('sku', '=', 'foo')
-    ->max('qty');
+$min = QB::table('players')
+    ->where('scored', '<', 20)
+    ->max('played');
+// 2,7,15,5 = 15
 ```
 
-Would return the hightest qty from any order item with a sku of foo
-
+```php
+/**
+ * @param string $field
+ * @return float
+ */
+public function sum(string $field): float
+```
+**Usage**
 ## sum()
+Returns the total value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
 
 ```PHP
 $min = QB::table('players')
-    ->where('team', '=', 'united')
-    ->sum('goals');
+    ->where('team',  'Team A')
+    ->sum('scored');
+// 12 + 34 + 11 = 57
 ```
-
-Would return the total goals scored by players of united.
