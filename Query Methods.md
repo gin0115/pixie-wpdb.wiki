@@ -472,7 +472,7 @@ Checks if a columns value is null
  * @param string|Raw  $key  The field key to use to match
  * @return static
  */
-public function orWhere($key): self
+public function whereNull($key): self
 ```
 **Usage**
 ```php
