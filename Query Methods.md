@@ -62,6 +62,9 @@ public function select(...$field): self
 QB::table( 'my_table' )->select( 'id' );
 "SELECT id FROM my_table"
 
+// Single Column from within JSON Document
+QB::table('foo')->select(['column->someObj->a' => 'jsonAlias']);
+
 // Multiple
 QB::from('foo')->select( 'mytable.myfield1', 'mytable.myfield2', 'another_table.myfield3' );
 "SELECT mytable.myfield1, mytable.myfield2, another_table.myfield3 FROM foo"
@@ -79,46 +82,14 @@ if(thing()){
     $builder->select('colB');
 }
 ```
-
-## Select Alias
-
+## selectDistinct()
 ```php
-QB::table('foo')->select(['column'=>'alias'])
+/**
+ * @param string[]|string|Raw  $field  Fields to be selected. 
+ * @return QueryBuildHandler
+ */
+public function selectDistinct(...$field): self
 ```
-
-This would result in `SELECT column as alias` as part of the query.
-
-## Select JSON
-
-There are 2 ways to express selecting a value from within a stored JSON object.  
- `{"someKey": "someValue","someArray":[1,2,3], "someObj":{"a":"apple","b":"banana"}}`
-
-**Using Laravel style selectors.**
-
-```php
-QB::table('foo')->select(['column->someObj->a' => 'jsonAlias'])
-```
-
-This would return results with `{jsonAlias => "apple"}`
-
-To access arrays values use `->select(['column->someArray[1]' => 'jsonAlias'])`
-
-> Please note using Laravel style selectors without an alias, will result in an exception being thrown. example `->select( 'column->someObj->a' )`
-
-**Using selectJson() helper**
-
-```php
-QB::table('foo')->selectJson( 'column', ['someObj', 'a'], 'jsonAlias' )
-```
-
-This would return results with `{jsonAlias => "apple"}`
-
-> If no alias is passed, the column value will be set as `json_a` . The last selector is prepended with `json_`
-
-**Example **
-`->selectJson( 'column', ['someObj', 'a'])` would return `{json_a => "apple"}`
-
-## Select Distinct
 
 ```PHP
 QB::table('foo')->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
