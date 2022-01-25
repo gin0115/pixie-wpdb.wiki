@@ -122,7 +122,7 @@ foreach ($results as $row) {
 }
 ```
 
-## Get First
+## first()
 
 ```PHP
 $query = QB::table('my_table')->where('name', '=', 'Sana');
