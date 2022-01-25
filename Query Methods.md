@@ -470,7 +470,7 @@ QB::table('players')
 Checks if a columns value is null 
 ```php
 /**
- * @param string|Raw  $key  The field key to use to match
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
  * @return static
  */
 public function whereNull($key): self
@@ -496,7 +496,7 @@ The same as `whereNull()` but uses `OR` as it joiner.
 Checks if a columns value is null 
 ```php
 /**
- * @param string|Raw  $key  The field key to use to match
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
  * @return static
  */
 public function orWhereNull($key): self
@@ -522,7 +522,7 @@ QB::table('players')
 Checks if a columns value is NOT null
 ```php
 /**
- * @param string|Raw  $key  The field key to use to match
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
  * @return static
  */
 public function whereNotNull($key): self
@@ -553,6 +553,8 @@ QB::table('players')
 # whereBetween()
 
 ## orWhereBetween()
+
+# where
 
 # whereDate()
 
