@@ -265,6 +265,8 @@ $min = QB::table('players')
     ->max('played');
 // 2,7,15,5 = 15
 ```
+## sum()
+Returns the total value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
 
 ```php
 /**
@@ -274,9 +276,6 @@ $min = QB::table('players')
 public function sum(string $field): float
 ```
 **Usage**
-## sum()
-Returns the total value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
-
 ```PHP
 $min = QB::table('players')
     ->where('team',  'Team A')
