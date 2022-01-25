@@ -368,6 +368,18 @@ QB::table('my_table')
 
 ## whereYear()
 
+# join()
+
+## leftJoin()
+
+## leftJoin()
+
+## rightJoin()
+
+## outerJoin()
+
+## crossJoin()
+
 
 
 
