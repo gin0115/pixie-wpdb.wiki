@@ -435,7 +435,7 @@ QB::table('players')->where('column->keyA->keyB', 'foo')->get();
 
 ## orWhereNot()
 
-The same as `where()` but uses `OR` as it joiner. 
+The same as `whereNot()` but uses `OR` as it joiner. 
 
 ```php
 /**
