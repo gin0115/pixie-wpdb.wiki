@@ -99,14 +99,17 @@ QB::table('foo')->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
 
 Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myfield2`
 
-# Fetch Results
+# get()
 
 Once you have built your queries conditions (see Where & Join), you can retrieve your results.
 
-## Get All
-
-Return all results as an array of either arrays of object (see Return Type).
-
+```php
+/**
+ * @return array<mixed,mixed>|null
+ */
+public function get()
+```
+**Usage**
 ```PHP
 $results = QB::table('my_table')->where('name', '=', 'Sana')->get();
 ```
