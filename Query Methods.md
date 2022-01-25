@@ -336,5 +336,26 @@ QB::table('my_table')
 
 # having()
 
+# where()
+
+## whereNot()
+
+## whereNull()
+
+# whereIn()
+
+## whereNotIn()
+
+## whereBetween()
+
+# whereDate()
+
+## whereDay()
+
+## whereMonth()
+
+## whereYear()
+
+
 
 
