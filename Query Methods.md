@@ -477,7 +477,7 @@ public function whereNull($key): self
 ```
 **Usage**
 ```php
-// As mentioned above, the first where statements joiner is ignored, so use where first
+// Will filter the table where teams value is NOT NULL
 QB::table('players')
     ->whereNull('team')
     ->get();
@@ -492,7 +492,6 @@ QB::table('players')
 
 The same as `whereNull()` but uses `OR` as it joiner. 
 
-
 Checks if a columns value is null 
 ```php
 /**
@@ -503,7 +502,7 @@ public function orWhereNull($key): self
 ```
 **Usage**
 ```php
-// As mentioned above, the first where statements joiner is ignored, so use where first
+// Will filter the table where either teams OR bar values are NULL
 QB::table('players')
     ->whereNull('team')
     ->orWhereNull('bar')
@@ -529,7 +528,7 @@ public function whereNotNull($key): self
 ```
 **Usage**
 ```php
-// As mentioned above, the first where statements joiner is ignored, so use where first
+// Will filter the table where teams value is NOT NULL
 QB::table('players')
     ->whereNotNull('team')
     ->get();
@@ -541,6 +540,25 @@ QB::table('players')
     ->get();
 ```
 ## orWhereNotNull()
+
+The same as `whereNotNull()` but uses `OR` as it joiner. 
+```php
+/**
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @return static
+ */
+public function OrWhereNotNull($key): self
+```
+**Usage**
+```php
+// Will filter the table where either teams OR bar values are NULL
+QB::table('players')
+    ->whereNull('team')
+    ->orWhereNull('bar')
+    ->get();
+// SELECT * FROM players WHERE team IS NOT NULL OR bar IS NOT NULL;
+```
+---
 
 # whereIn()
 
