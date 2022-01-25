@@ -112,11 +112,7 @@ public function get()
 **Usage**
 ```PHP
 $results = QB::table('my_table')->where('name', '=', 'Sana')->get();
-```
-
-You can loop through it like:
-
-```PHP
+// You can loop through it like:
 foreach ($results as $row) {
     echo $row->name;
 }
