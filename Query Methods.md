@@ -393,10 +393,10 @@ QB::table('players')
 // SELECT * FROM players WHERE team = 'Team A' OR team = 'Team B';
 
 // Remember to use BINDINGS if the value comes from any remote source (REST, Database or User Input)
-// Assuming $userInput = 'Team C' 
+
 QB::table('players')
     ->where('team',  'Team A')
-    ->orWhere('team',  Binding::asString($userInput))
+    ->orWhere('team',  Binding::asString($userInput)) // Assuming $userInput = 'Team C' 
     ->get();
 //SELECT * FROM players WHERE team = 'Team A' OR team = 'Team C';
 ```
