@@ -57,6 +57,7 @@ Used to specify the columns of data to return.
  */
 public function select(...$field): self
 ```
+**Usage**
 ```PHP
 // Single column
 QB::table( 'my_table' )->select( 'id' );
@@ -97,3 +98,32 @@ QB::table('foo')->selectDistinct( 'mytable.myfield1', 'mytable.myfield2');
 ```
 
 Adds DISTINCT to the select query `SELECT DISTINCT mytable.myfield1, mytable.myfield2`
+
+# Fetch Results
+
+Once you have built your queries conditions (see Where & Join), you can retrieve your results.
+
+## Get All
+
+Return all results as an array of either arrays of object (see Return Type).
+
+```PHP
+$results = QB::table('my_table')->where('name', '=', 'Sana')->get();
+```
+
+You can loop through it like:
+
+```PHP
+foreach ($results as $row) {
+    echo $row->name;
+}
+```
+
+## Get First
+
+```PHP
+$query = QB::table('my_table')->where('name', '=', 'Sana');
+$row = $query->first();
+```
+
+Returns the first row, or null if there is no record. Using this method you can also make sure if a record exists. Access these like `echo $row->name` .
