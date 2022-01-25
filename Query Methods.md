@@ -133,3 +133,22 @@ $row = $query->first();
 Returns the first row, or null if there is no record. Using this method you can also make sure if a record exists. Access these like `echo $row->name` .
 
 # find()
+
+Acts a shortcut for a simple WHERE condition. By default assumes 'id' field, but can be set to any
+
+```php
+/**
+ * @return array<mixed,mixed>|object|null
+ */
+public function find($value, $fieldName = 'id')
+```
+**Usage**
+```PHP
+$user = QB::table('users')->find(12);
+"SELECT * FROM users WHERE id = 12"
+
+$user = QB::table('users')->find(12, 'userId');
+"SELECT * FROM users WHERE userId = 12"
+```
+
+## findAll()
