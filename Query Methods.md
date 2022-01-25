@@ -119,10 +119,17 @@ foreach ($results as $row) {
 ```
 
 ## first()
-
+```php
+/**
+ * @return array<mixed,mixed>|object|null
+ */
+public function first()
+```
+**Usage**
 ```PHP
 $query = QB::table('my_table')->where('name', '=', 'Sana');
 $row = $query->first();
 ```
-
 Returns the first row, or null if there is no record. Using this method you can also make sure if a record exists. Access these like `echo $row->name` .
+
+# find()
