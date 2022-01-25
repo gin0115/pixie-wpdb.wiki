@@ -345,7 +345,6 @@ It is possible to define a where condition as part of a query. Basic syntax is `
  * @param string|Raw $key
  * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
  * @param mixed $value
- *
  * @return static
  */
 public function where($key, $operator, $value ): self
@@ -353,24 +352,57 @@ public function where($key, $operator, $value ): self
 **Usage**
 ```PHP
 // Simple where without operator
-$min = QB::table('players')->where('team',  'Team A')->get();
+QB::table('players')->where('team',  'Team A')->get();
 // SELECT * FROM players WHERE team = 'Team A';
 
 // Simple where with operator
-$min = QB::table('players')->where('team', '<>' 'Team B')->get();
+QB::table('players')->where('team', '<>' 'Team B')->get();
 // SELECT * FROM players WHERE team <> 'Team B';
 ```
 When adding more than 1 where clause, the default joiner used is `AND`
 ```PHP
 // Simple where without operator
-$min = QB::table('players')
+QB::table('players')
     ->where('team',  'Team A')
     ->where('position', '<>', 'goalkeeper')
     ->get();
 // SELECT * FROM players WHERE team = 'Team A' AND position <> goalkeeper;
 ```
 > The first WHERE conditions `joiner` is ignored in final query. 
-## orWhere()
+
+# orWhere()
+
+The same as `where()` but uses `OR` as it joiner. 
+
+```php
+/**
+ * @param string|Raw $key
+ * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param mixed $value
+ * @return static
+ */
+public function orWhere($key, $operator, $value ): self
+```
+**Usage**
+```php
+// As mentioned above, the first where statements joiner is ignored, so use where first
+QB::table('players')
+    ->where('team',  'Team A')
+    ->orWhere('team',  'Team B')
+    ->get();
+// SELECT * FROM players WHERE team = 'Team A' OR team = 'Team B';
+
+// Remember to use BINDINGS if the value comes from any remote source (REST, Database or User Input)
+QB::table('players')
+    ->where('team',  'Team A')
+    ->orWhere('team',  Binding::asString($userInput))
+    ->get();
+// if $userInput = 'Team C' 
+// then SELECT * FROM players WHERE team = 'Team A' OR team = 'Team C';
+```
+
+> JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) & 
+
 
 # whereNot()
 
