@@ -205,6 +205,7 @@ $playerCount = $query = QB::table('players')
     ->count();
 // 3
 ```
+[comment]: # (END COUNT)
 
 
 ## average()
@@ -225,8 +226,7 @@ $avg = QB::table('players')
     ->average('scored');
 // 12 + 23 + 9 = 44 | 44 / 3 = 14.66666
 ```
-
-
+[comment]: # (END average())
 
 ## min()
 Returns the lowest value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
@@ -246,6 +246,7 @@ $min = QB::table('players')
 // 3:12, 4:23, 5:11 = 11
 ```
 
+[comment]: # (END min())
 
 ## max()
 
@@ -265,6 +266,9 @@ $min = QB::table('players')
     ->max('played');
 // 2,7,15,5 = 15
 ```
+
+[comment]: # (END max())
+
 ## sum()
 Returns the total value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
 
@@ -282,8 +286,12 @@ $min = QB::table('players')
     ->sum('scored');
 // 12 + 34 + 11 = 57
 ```
+
 ---
+
 # offset()
+
+---
 
 # limit()
 
@@ -334,7 +342,11 @@ QB::table('my_table')
 
 # group()
 
+---
+
 # having()
+
+---
 
 # where()
 
@@ -406,6 +418,7 @@ QB::table('players')
 
 > JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) & 
 
+---
 
 # whereNot()
 
