@@ -463,6 +463,7 @@ QB::table('players')
     ->get();
 //SELECT * FROM players WHERE NOT team = 'Team A' OR NOT team = 'Team C';
 ```
+---
 
 # whereNull()
 
@@ -514,6 +515,9 @@ QB::table('players')
     ->whereNull('column->keyA->keyB')
     ->get();
 ```
+---
+
+# whereNotNull()
 
 Checks if a columns value is NOT null
 ```php
