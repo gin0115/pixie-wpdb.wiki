@@ -338,6 +338,38 @@ QB::table('my_table')
 
 # where()
 
+It is possible to define a where condition as part of a query. Basic syntax is `(fieldname, operator, value)`, if you give two parameters then = operator is assumed. So where`('name', 'usman')` and where`('name', '=', 'usman')` is the same.
+
+```php
+/**
+ * @param string|Raw $key
+ * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param mixed $value
+ *
+ * @return static
+ */
+public function where($key, $operator, $value ): self
+```
+**Usage**
+```PHP
+// Simple where without operator
+$min = QB::table('players')->where('team',  'Team A')->get();
+// SELECT * FROM players WHERE team = 'Team A';
+
+// Simple where with operator
+$min = QB::table('players')->where('team', '<>' 'Team B')->get();
+// SELECT * FROM players WHERE team <> 'Team B';
+```
+When adding more than 1 where clause, the default joiner used is `AND`
+```PHP
+// Simple where without operator
+$min = QB::table('players')
+    ->where('team',  'Team A')
+    ->where('position', '<>', 'goalkeeper')
+    ->get();
+// SELECT * FROM players WHERE team = 'Team A' AND position <> goalkeeper;
+```
+> The first WHERE conditions `joiner` is ignored in final query. 
 ## orWhere()
 
 # whereNot()
