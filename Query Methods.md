@@ -151,6 +151,8 @@ $user = QB::table('users')->find(12, 'userId');
 "SELECT * FROM users WHERE userId = 12 LIMIT 1"
 ```
 
+<!--- END find() -->
+
 ## findAll()
 
 Same as `find()` but not limited to the first row.
@@ -173,6 +175,7 @@ $user = QB::table('users')->findAll(12, 'userId');
 
 A version of `find()` that will throw an exception if no result found.
 
+<!--- END findOrFail() -->
 ---
 
 # count()
@@ -205,7 +208,7 @@ $playerCount = $query = QB::table('players')
     ->count();
 // 3
 ```
-[comment]: # (END COUNT)
+<!--- END count() -->
 
 
 ## average()
@@ -226,7 +229,7 @@ $avg = QB::table('players')
     ->average('scored');
 // 12 + 23 + 9 = 44 | 44 / 3 = 14.66666
 ```
-[comment]: # (END average())
+<!--- END average() -->
 
 ## min()
 Returns the lowest value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
@@ -246,7 +249,7 @@ $min = QB::table('players')
 // 3:12, 4:23, 5:11 = 11
 ```
 
-[comment]: # (END min())
+<!--- END min() -->
 
 ## max()
 
