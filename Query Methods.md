@@ -134,7 +134,7 @@ Returns the first row, or null if there is no record. Using this method you can 
 
 # find()
 
-Acts a shortcut for a simple WHERE condition. By default assumes 'id' field, but can be set to any
+Acts a shortcut for a simple WHERE condition, with a single result. By default assumes 'id' field, but can be set to any
 
 ```php
 /**
@@ -145,10 +145,26 @@ public function find($value, $fieldName = 'id')
 **Usage**
 ```PHP
 $user = QB::table('users')->find(12);
-"SELECT * FROM users WHERE id = 12"
+"SELECT * FROM users WHERE id = 12 LIMIT 1"
 
 $user = QB::table('users')->find(12, 'userId');
-"SELECT * FROM users WHERE userId = 12"
+"SELECT * FROM users WHERE userId = 12 LIMIT 1"
 ```
 
 ## findAll()
+
+Same as `find()` but not limited to the first row.
+```php
+/**
+ * @return array<mixed,mixed>|object|null
+ */
+public function findAll($value, $fieldName = 'id')
+```
+**Usage**
+```PHP
+$user = QB::table('users')->findAll(12);
+"SELECT * FROM users WHERE id = 12"
+
+$user = QB::table('users')->findAll(12, 'userId');
+"SELECT * FROM users WHERE userId = 12"
+```
