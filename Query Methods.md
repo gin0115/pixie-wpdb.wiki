@@ -466,7 +466,34 @@ QB::table('players')
 
 # whereNull()
 
+Checks if a columns value is null 
+```php
+/**
+ * @param string|Raw  $key  The field key to use to match
+ * @return static
+ */
+public function orWhere($key): self
+```
+**Usage**
+```php
+// As mentioned above, the first where statements joiner is ignored, so use where first
+QB::table('players')
+    ->whereNull('team')
+    ->get();
+// SELECT * FROM players WHERE team IS NULL;
+
+// Can also be used with JSON array selectors.
+QB::table('players')
+    ->whereNull('column->keyA->keyB')
+    ->get();
+```
 ## orWhereNull()
+
+# whereNotNull()
+
+Checks if a columns value is NOT null
+
+## orWhereNotNull()
 
 # whereIn()
 
