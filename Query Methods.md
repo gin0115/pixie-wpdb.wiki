@@ -172,3 +172,53 @@ $user = QB::table('users')->findAll(12, 'userId');
 ## findOrFail()
 
 A version of `find()` that will throw an exception if no result found.
+
+# count()
+
+This will return a count of the number of row returned by the query.
+```PHP
+$query = QB::table('my_table')->where('name', '=', 'Sana');
+$query->count();
+```
+
+
+## Average
+
+```PHP
+$avg = QB::table('players')
+    ->select('team','goals')
+    ->where('team', '=', 'united')
+    ->average('goals');
+```
+
+Would return the average number of goals scored for each player. Passing a field which doest exist will result in an exception being thrown.
+
+## Min
+
+```PHP
+$min = QB::table('order_items')
+    ->where('sku', '=', 'foo')
+    ->min('qty');
+```
+
+Would return the lowest qty from any order item with a sku of foo
+
+## Max
+
+```PHP
+$min = QB::table('order_items')
+    ->where('sku', '=', 'foo')
+    ->max('qty');
+```
+
+Would return the hightest qty from any order item with a sku of foo
+
+### Sum
+
+```PHP
+$min = QB::table('players')
+    ->where('team', '=', 'united')
+    ->sum('goals');
+```
+
+Would return the total goals scored by players of united.
