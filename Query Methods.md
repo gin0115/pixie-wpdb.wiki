@@ -267,7 +267,7 @@ $min = QB::table('players')
 // 2,7,15,5 = 15
 ```
 
-[comment]: # (END max())
+[comment]: <> (END max())
 
 ## sum()
 Returns the total value from the defined column. Column selected must be present in the query,if not using the '*' wildcard for select().
