@@ -73,7 +73,6 @@ QB::from('foo')->select( 'mytable.myfield1', 'mytable.myfield2', 'another_table.
 QB::table( 'my_table' )->select( ['userID' => 'id', 'parentUserID' => 'parent'] );
 "SELECT userID AS id, parentUserID AS parent from my_table"
 ```
-> [related selectJson() docs](Json%20Methods#selectjson)
 
 Using select method multiple times `select( 'a' )->select( 'b' )` will also select `a` and `b` . Can be useful if you want to do conditional selects (within a PHP `if` ).
 
@@ -83,6 +82,7 @@ if(thing()){
     $builder->select('colB');
 }
 ```
+> [related selectJson() docs](Json%20Methods#selectjson)
 ## selectDistinct()
 ```php
 /**
