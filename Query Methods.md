@@ -5,7 +5,7 @@
 
 This not only allows for the defining of which table(s) will be the start of our query but also the start of a new query
 
-> **ALL NEW QUERIES MUST START WITH `table()`**
+## from()
 
 If you wish to add additional tables to the query, please use `from()` which follows the same parameters as `table()`
 
@@ -44,6 +44,7 @@ $builder->table('foo AS f')->get();
 ---
 
 # select()
+> Also includes `selectDistinct()`
 
 Used to specify the columns of data to return. 
 
