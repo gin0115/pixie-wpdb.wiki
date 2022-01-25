@@ -393,12 +393,12 @@ QB::table('players')
 // SELECT * FROM players WHERE team = 'Team A' OR team = 'Team B';
 
 // Remember to use BINDINGS if the value comes from any remote source (REST, Database or User Input)
+// Assuming $userInput = 'Team C' 
 QB::table('players')
     ->where('team',  'Team A')
     ->orWhere('team',  Binding::asString($userInput))
     ->get();
-// if $userInput = 'Team C' 
-// then SELECT * FROM players WHERE team = 'Team A' OR team = 'Team C';
+//SELECT * FROM players WHERE team = 'Team A' OR team = 'Team C';
 ```
 
 > JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) & 
