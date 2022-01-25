@@ -182,7 +182,7 @@ $query->count();
 ```
 
 
-## Average
+## average()
 
 ```PHP
 $avg = QB::table('players')
@@ -193,7 +193,7 @@ $avg = QB::table('players')
 
 Would return the average number of goals scored for each player. Passing a field which doest exist will result in an exception being thrown.
 
-## Min
+## min()
 
 ```PHP
 $min = QB::table('order_items')
@@ -203,7 +203,7 @@ $min = QB::table('order_items')
 
 Would return the lowest qty from any order item with a sku of foo
 
-## Max
+## max()
 
 ```PHP
 $min = QB::table('order_items')
@@ -213,7 +213,7 @@ $min = QB::table('order_items')
 
 Would return the hightest qty from any order item with a sku of foo
 
-### Sum
+## sum()
 
 ```PHP
 $min = QB::table('players')
