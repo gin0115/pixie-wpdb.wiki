@@ -338,15 +338,27 @@ QB::table('my_table')
 
 # where()
 
-## whereNot()
+## orWhere()
 
-## whereNull()
+# whereNot()
+
+## orWhereNot()
+
+# whereNull()
+
+## orWhereNull()
 
 # whereIn()
 
-## whereNotIn()
+## orWhereIn()
 
-## whereBetween()
+# whereNotIn()
+
+## orWhereNotIn()
+
+# whereBetween()
+
+## orWhereBetween()
 
 # whereDate()
 
