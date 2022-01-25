@@ -356,8 +356,11 @@ QB::table('players')->where('team',  'Team A')->get();
 // SELECT * FROM players WHERE team = 'Team A';
 
 // Simple where with operator
-QB::table('players')->where('team', '<>' 'Team B')->get();
+QB::table('players')->where('team', '<>', 'Team B')->get();
 // SELECT * FROM players WHERE team <> 'Team B';
+
+// Simple where using JSON arrow selectors
+QB::table('players')->where('column->keyA->keyB', 'foo')->get();
 ```
 When adding more than 1 where clause, the default joiner used is `AND`
 ```PHP
