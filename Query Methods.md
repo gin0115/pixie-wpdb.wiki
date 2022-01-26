@@ -786,7 +786,7 @@ Applies an OR joiner with the previous condition.
 ```php
 /**
  * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
- * @param mixed[] $values The collection of values to looks for a match
+ * @param mixed[]|Raw[] $values The collection of values to looks for a match
  * @return static
  */
 public function orWhereNotIn($key, $values): self
@@ -803,11 +803,50 @@ QB::table('players')
 // WHERE team NOT IN ('Team A', 'Team B') OR position NOT IN ('Striker', 'Goalkeeper')"
 ```
 
+<!-- ******************************************************
+***********************************************************
+                 whereBetween()
+***********************************************************
+********************************************************-->
+---
+
 # whereBetween()
 
+Filters rows where the defined column/value is between 2 values.
+
+```php
+/**
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param mixed|Raw $valueFrom From value
+ * @param mixed|Raw  $valueTo From value
+ * @return static
+ */
+public function whereBetween($key, $values): self
+```
+**Usage**
+```php
+QB::table('players')
+    ->whereBetween('goals_scored', 25, 30)
+    ->get();
+// SELECT * FROM players WHERE team NOT IN ('Team A', 'Team B');
+
+// Can be applied to multi conditions.
+QB::table('players')
+    ->whereNotIn('team', ['Team A', 'Team B'])
+    ->whereNotIn('position', ['Striker', 'Goalkeeper'])
+    ->get();
+// "SELECT * FROM players 
+// WHERE team NOT IN ('Team A', 'Team B') AND position NOT IN ('Striker', 'Goalkeeper')"
+
+// You can use JSON arrow selectors here too.
+QB::table('players')
+    ->whereNotIn('column->keyA->keyB', ['Value 1', 'Value 2'])
+    ->get();
+```
+> [related whereBetweenJson() docs](Json%20Methods#wherenbetweenjson)  
 ## orWhereBetween()
 
-# where
+# whereGroup()
 
 # whereDate()
 

@@ -31,8 +31,8 @@ $thing = QB::table('someTable')->where('something','=', 'something else')->first
 
 ## Perquisites
 
-* WordPress 5.7+
-* PHP 7.1+
+* WordPress 5.7+ (tested upto 5.9)
+* PHP 7.1+ (includes support for PHP8)
 * MySql 5.7+ or MariaDB 10.2+
 * Composer (optional)
 
