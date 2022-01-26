@@ -515,13 +515,14 @@ QB::table('foo')
          */
         function( NestedCriteria $builder ): void{
             $query->where('key2', '<>', 'value2');
-            $query->orWhere('key3', '=', 'value3');
+            $query->orWhereNot('key3', '=', 'value3');
         }
     )
     ->get();
 // Would result in the following query
-"SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR key3 = 'value3')"
+"SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR NOT key3 = 'value3')"
 ```
+> Can also be used with `orWhere()` `whereNot()` and `orWhereNot()`, even supports JSON selectors.
 
 <!-- ******************************************************
 ***********************************************************
