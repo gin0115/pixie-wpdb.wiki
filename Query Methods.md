@@ -690,7 +690,7 @@ It is possible to create a WHERE IN condition
  * @param mixed[] $values The collection of values to looks for a match
  * @return static
  */
-public function whereIn($key): self
+public function whereIn($key, $values): self
 ```
 **Usage**
 ```php
@@ -717,6 +717,28 @@ QB::table('players')
 
 ## orWhereIn()
 
+Applies an OR joiner with the previous condition. 
+
+```php
+/**
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param mixed[] $values The collection of values to looks for a match
+ * @return static
+ */
+public function orWhereIn($key, $values): self
+```
+**Usage**
+```php
+
+// Can be applied to multi conditions.
+QB::table('players')
+    ->whereIn('team', ['Team A', 'Team B'])
+    ->orWhereIn('position', ['Striker', 'Goalkeeper'])
+    ->get();
+// "SELECT * FROM players 
+// WHERE team IN ('Team A', 'Team B') OR position IN ('Striker', 'Goalkeeper')"
+```
+
 <!-- ******************************************************
 ***********************************************************
                  whereNotIn()
@@ -724,6 +746,38 @@ QB::table('players')
 ********************************************************-->
 ---
 # whereNotIn()
+
+Filters all column values that are in a collection of options.
+
+```php
+/**
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param mixed[] $values The collection of values to looks for a match
+ * @return static
+ */
+public function whereNotIn($key, $values): self
+```
+**Usage**
+```php
+QB::table('players')
+    ->whereNotIn('team', ['Team A', 'Team B'])
+    ->get();
+// SELECT * FROM players WHERE team NOT IN ('Team A', 'Team B');
+
+// Can be applied to multi conditions.
+QB::table('players')
+    ->whereNotIn('team', ['Team A', 'Team B'])
+    ->whereNotIn('position', ['Striker', 'Goalkeeper'])
+    ->get();
+// "SELECT * FROM players 
+// WHERE team NOT IN ('Team A', 'Team B') AND position NOT IN ('Striker', 'Goalkeeper')"
+
+// You can use JSON arrow selectors here too.
+QB::table('players')
+    ->whereNotIn('column->keyA->keyB', ['Value 1', 'Value 2'])
+    ->get();
+```
+> [related whereNotInJson() docs](Json%20Methods#wherenotinjson)  
 
 ## orWhereNotIn()
 
