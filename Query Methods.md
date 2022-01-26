@@ -457,7 +457,6 @@ QB::table('players')->where('column->keyA->keyB', 'foo')->get();
 ```
 > [related whereJson() docs](Json%20Methods#wherejson)
 
-## selectDistinct()
 When adding more than 1 where clause, the default joiner used is `AND`
 ```PHP
 // Simple where without operator
@@ -534,6 +533,7 @@ QB::table('players')->whereNot('team', '<>', 'Team B')->get();
 // Simple where using JSON arrow selectors
 QB::table('players')->where('column->keyA->keyB', 'foo')->get();
 ```
+> [related whereNotJson() docs](Json%20Methods#wherenotjson)  
 
 ## orWhereNot()
 
@@ -596,6 +596,7 @@ QB::table('players')
     ->whereNull('column->keyA->keyB')
     ->get();
 ```
+
 ## orWhereNull()
 
 The same as `whereNull()` but uses `OR` as it joiner. 
@@ -711,6 +712,9 @@ QB::table('players')
     ->whereIn('column->keyA->keyB', ['Value 1', 'Value 2'])
     ->get();
 ```
+> [related whereInJson() docs](Json%20Methods#whereinjson)  
+
+
 ## orWhereIn()
 
 <!-- ******************************************************
