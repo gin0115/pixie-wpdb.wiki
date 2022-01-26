@@ -821,7 +821,7 @@ Filters rows where the defined column/value is between 2 values.
  * @param mixed|Raw  $valueTo From value
  * @return static
  */
-public function whereBetween($key, $values): self
+public function whereBetween($key, $valueFrom , $valueTo): self
 ```
 **Usage**
 ```php
@@ -853,7 +853,7 @@ The same as `whereBetween()` but uses `OR` as the joiner
  * @param mixed|Raw  $valueTo From value
  * @return static
  */
-public function orWhereBetween($key, $values): self
+public function orWhereBetween($key, $valueFrom , $valueTo): self
 ```
 **Usage**
 ```php
