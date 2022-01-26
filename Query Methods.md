@@ -515,6 +515,25 @@ QB::table('foo')
          */
         function( NestedCriteria $builder ): void{
             $query->where('key2', '<>', 'value2');
+            $query->where('key3', '=', 'value3');
+        }
+    )
+    ->get();
+// Would result in the following query
+"SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' AND key3 = 'value3')"
+```
+> Can also be used with `orWhere()` `whereNot()` and `orWhereNot()`, even supports JSON selectors.
+
+```php
+QB::table('foo')
+    ->where('key', '=', 'value')
+    ->where(
+        /**
+         * @param \Closure( NestedCriteria $builder ): void
+         * @return void
+         */
+        function( NestedCriteria $builder ): void{
+            $query->where('key2', '<>', 'value2');
             $query->orWhereNot('key3', '=', 'value3');
         }
     )
@@ -522,7 +541,6 @@ QB::table('foo')
 // Would result in the following query
 "SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR NOT key3 = 'value3')"
 ```
-> Can also be used with `orWhere()` `whereNot()` and `orWhereNot()`, even supports JSON selectors.
 
 <!-- ******************************************************
 ***********************************************************
