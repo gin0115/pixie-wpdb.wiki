@@ -435,7 +435,7 @@ It is possible to define a where condition as part of a query. Basic syntax is `
 
 ```php
 /**
- * @param string|Raw        $key       The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
  * @return static
@@ -474,7 +474,7 @@ The same as `where()` but uses `OR` as it joiner.
 
 ```php
 /**
- * @param string|Raw        $key       The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
  * @return static
@@ -499,7 +499,29 @@ QB::table('players')
 //SELECT * FROM players WHERE team = 'Team A' OR team = 'Team C';
 ```
 
-> JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) & 
+> JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) 
+
+## Grouped Where
+
+Sometimes it is needed to make a grouped where condition. To do this, you can pass a closure into the first parameter to handle this.
+
+```php
+QB::table('foo')
+    ->where('key', '=', 'value')
+    ->where(
+        /**
+         * @param \Closure( NestedCriteria $builder ): void
+         * @return void
+         */
+        function( NestedCriteria $builder ): void{
+            $query->where('key2', '<>', 'value2');
+            $query->orWhere('key3', '=', 'value3');
+        }
+    )
+    ->get();
+// Would result in the following query
+"SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR key3 = 'value3')"
+```
 
 <!-- ******************************************************
 ***********************************************************
@@ -513,7 +535,7 @@ QB::table('players')
 Helps to apply `WHERE NOT` to the query.
 ```php
 /**
- * @param string|Raw        $key       The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
  * @return static
@@ -541,7 +563,7 @@ The same as `whereNot()` but uses `OR` as it joiner.
 
 ```php
 /**
- * @param string|Raw        $key       The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
  * @return static
@@ -578,7 +600,7 @@ QB::table('players')
 Checks if a columns value is null 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @return static
  */
 public function whereNull($key): self
@@ -604,7 +626,7 @@ The same as `whereNull()` but uses `OR` as it joiner.
 Checks if a columns value is null 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @return static
  */
 public function orWhereNull($key): self
@@ -635,7 +657,7 @@ QB::table('players')
 Checks if a columns value is NOT null
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @return static
  */
 public function whereNotNull($key): self
@@ -658,7 +680,7 @@ QB::table('players')
 The same as `whereNotNull()` but uses `OR` as it joiner. 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @return static
  */
 public function OrWhereNotNull($key): self
@@ -686,7 +708,7 @@ It is possible to create a WHERE IN condition
 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[] $values The collection of values to looks for a match
  * @return static
  */
@@ -721,7 +743,7 @@ Applies an OR joiner with the previous condition.
 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[] $values The collection of values to looks for a match
  * @return static
  */
@@ -751,7 +773,7 @@ Filters all column values that are in a collection of options.
 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[] $values The collection of values to looks for a match
  * @return static
  */
@@ -785,7 +807,7 @@ Applies an OR joiner with the previous condition.
 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[]|Raw[] $values The collection of values to looks for a match
  * @return static
  */
@@ -816,7 +838,7 @@ Filters rows where the defined column/value is between 2 values.
 
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed|Raw $valueFrom From value
  * @param mixed|Raw  $valueTo From value
  * @return static
@@ -848,7 +870,7 @@ QB::table('players')
 The same as `whereBetween()` but uses `OR` as the joiner
 ```php
 /**
- * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed|Raw $valueFrom From value
  * @param mixed|Raw  $valueTo From value
  * @return static
@@ -864,7 +886,6 @@ QB::table('players')
     ->get();
 // "SELECT * FROM players WHERE goals_scored BETWEEN 10 AND 49 OR games_played BETWEEN 5 AND 40"
 ```
-# whereGroup()
 
 # whereDate()
 
