@@ -828,24 +828,42 @@ public function whereBetween($key, $values): self
 QB::table('players')
     ->whereBetween('goals_scored', 25, 30)
     ->get();
-// SELECT * FROM players WHERE team NOT IN ('Team A', 'Team B');
+// SELECT * FROM players WHERE goals_scored BETWEEN 25 AND 30;
 
 // Can be applied to multi conditions.
 QB::table('players')
-    ->whereNotIn('team', ['Team A', 'Team B'])
-    ->whereNotIn('position', ['Striker', 'Goalkeeper'])
+    ->whereBetween('goals_scored', 10, 49)
+    ->whereBetween('games_played', 5, 40)
     ->get();
-// "SELECT * FROM players 
-// WHERE team NOT IN ('Team A', 'Team B') AND position NOT IN ('Striker', 'Goalkeeper')"
+// "SELECT * FROM players WHERE goals_scored BETWEEN 10 AND 49 AND games_played BETWEEN 5 AND 40"
 
 // You can use JSON arrow selectors here too.
 QB::table('players')
-    ->whereNotIn('column->keyA->keyB', ['Value 1', 'Value 2'])
+    ->whereBetween('column->keyA->keyB', 10, 49)
     ->get();
 ```
 > [related whereBetweenJson() docs](Json%20Methods#wherenbetweenjson)  
 ## orWhereBetween()
 
+The same as `whereBetween()` but uses `OR` as the joiner
+```php
+/**
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param mixed|Raw $valueFrom From value
+ * @param mixed|Raw  $valueTo From value
+ * @return static
+ */
+public function orWhereBetween($key, $values): self
+```
+**Usage**
+```php
+// Can be applied to multi conditions.
+QB::table('players')
+    ->whereBetween('goals_scored', 10, 49)
+    ->orWhereBetween('games_played', 5, 40)
+    ->get();
+// "SELECT * FROM players WHERE goals_scored BETWEEN 10 AND 49 OR games_played BETWEEN 5 AND 40"
+```
 # whereGroup()
 
 # whereDate()
