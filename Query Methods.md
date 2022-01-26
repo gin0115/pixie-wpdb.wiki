@@ -781,6 +781,28 @@ QB::table('players')
 
 ## orWhereNotIn()
 
+Applies an OR joiner with the previous condition. 
+
+```php
+/**
+ * @param string|Raw|Closure(QueryBuilderHandler):void  $key  The field key to use to match
+ * @param mixed[] $values The collection of values to looks for a match
+ * @return static
+ */
+public function orWhereNotIn($key, $values): self
+```
+**Usage**
+```php
+
+// Can be applied to multi conditions.
+QB::table('players')
+    ->whereNotIn('team', ['Team A', 'Team B'])
+    ->orWhereNotIn('position', ['Striker', 'Goalkeeper'])
+    ->get();
+// "SELECT * FROM players 
+// WHERE team NOT IN ('Team A', 'Team B') OR position NOT IN ('Striker', 'Goalkeeper')"
+```
+
 # whereBetween()
 
 ## orWhereBetween()
