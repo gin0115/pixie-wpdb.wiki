@@ -394,6 +394,15 @@ QB::table('players')
 
 It is possible to order the results by single or multiple columns in either direction. 
 
+```php
+/**
+ * @param string|array<string|int, string|Raw> $fields           Fields to order by
+ * @param string                               $defaultDirection Direction to order by, if not defined
+ *
+ * @return static
+ */
+public function orderBy($fields, string $defaultDirection = 'ASC'): self
+```
 **Single Column**
 
 ```php
