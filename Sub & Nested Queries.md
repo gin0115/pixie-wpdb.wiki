@@ -18,9 +18,9 @@ $count = $builder
     ->first();
 ```    
 
-# Grouped Where
+# Nested Where
 
-Sometimes it is needed to make a grouped where condition. To do this, you can pass a closure into the first parameter to handle this.
+Sometimes it is needed to make a nested where condition. To do this, you can pass a closure into the first parameter to handle this.
 
 ```php
 QB::table('foo')

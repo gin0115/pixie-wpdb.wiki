@@ -16,20 +16,10 @@ class FooModel {
     protected string $someJson;
 
     public function setId($id): void {
-        // This just gives a little protected from being called again
-        // faux readonly
-        if(null !== $this->id){
-            throw new Exception("The id can not be reset");
-        }
-        $this->id = $id;
+        $this->id = (int) $id;
     }
 
     public function set_someJson($someJson): void {
-        // This just gives a little protected from being called again
-        // faux readonly
-        if(null !== $this->someJson){
-            throw new Exception("The JSON can not be reset");
-        }
         $this->someJson = json_decode($someJson);
     }
 }
@@ -38,6 +28,9 @@ If we get the following data from a query
 ```js
 {"id":12, "someValue":"foo", "someJson":{"key":"some value"}}
 ```
+
+### Setter Methods
+
 When this is populated to the model, the following will happen.
 * FooModel object is created
 * id will be set using `$modelInstance->setId($row->id) `
