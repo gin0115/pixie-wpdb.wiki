@@ -396,8 +396,8 @@ It is possible to order the results by single or multiple columns in either dire
 
 ```php
 /**
- * @param string|array<string|int, string|Raw> $fields           Fields to order by
- * @param string                               $defaultDirection Direction to order by, if not defined
+ * @param string|array<string|int, string|Raw> $fields            Fields to order by
+ * @param string                               $defaultDirection  Direction to order by, if not defined
  * @return QueryBuilderHandler
  */
 public function orderBy($fields, string $defaultDirection = 'ASC'): QueryBuilderHandler
