@@ -29,9 +29,7 @@ If we get the following data from a query
 {"id":12, "someValue":"foo", "someJson":{"key":"some value"}}
 ```
 
-### Setter Methods
-
-When this is populated to the model, the following will happen.
+> When this is populated to the model, the following will happen.
 * FooModel object is created
 * id will be set using `$modelInstance->setId($row->id) `
 * someValue will be set using `$modelInstance->someValue = $row->someValue`
