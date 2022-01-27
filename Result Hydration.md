@@ -1,10 +1,63 @@
 It is possible to use any of the WordPress WPDB return types `ARRAY_A`, `ARRAY_N`, `OBJECT`, `OBJECT_K`. BUt also to use custom models, complete with a basic constructor and simple hydration.
 
-# Using WPDB return types
+# Using WPDB Types
 
-# Defining a custom Model
+By default every instance of the QueryBuilder will return its results in standard `stdClass` objects. This is the same as using the `OBJECT` constant provided by WPDB. To change this, just use the `setFetchMode` method.
 
+```php
+$builder
+    ->table('foo')
+    ->setFetchMode(OBJECT_K)
+    ->get();
+// This would then return your results in an array where the primary key is set as the array key.
+```
+> This is the same process as with `ARRAY_A`, `ARRAY_N` 
 
+# Using Custom Models
+
+You can use custom models/objects to return your results. You can even pass in constructor arguments to the class, which will be used when creating the instance (prior to hydration)
+
+```php
+class Result {
+    protected $something;
+    protected $column1;
+    public function __construct($something){
+        $this->something = $something;
+    }
+
+    public function setColumn1($value){
+        $this->column1 = $this->something($value);
+    }
+}
+```
+
+> For more details on setting values, please see below
+
+In the `Result` class, we need to pass in an argument when this is constructed. To do this, we can just pass the class name and the dependencies to the `setFetchMode` method.
+
+```php
+$builder
+    ->table('foo')
+    ->setFetchMode(Result::class, [new SomethingHelper()])
+    ->get();
+// This would then return your results in an array where the primary key is set as the array key.
+```
+
+Under the hood the following will happen.
+
+```php
+$class = $this->getFetchMode();
+$args = $this->getFetchModeArgs();
+$model = new $class($args);
+$model->setColumn1($dbRow->column1);
+return $model;
+```
+
+**Defining with new instance of builder**
+You can define the return type when you create an instance of the builder.
+```php
+$builder = new QueryBuilderHandler($connection, Model::class, ['constructor', 'args']);
+```
 
 
 # Setting Model Values
