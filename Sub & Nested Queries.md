@@ -42,14 +42,10 @@ QB::table('foo')
 > Can also be used with `orWhere()` `whereNot()` and `orWhereNot()`, even supports JSON selectors.
 
 ```php
-QB::table('foo')
-    ->where('key', '=', 'value')
-    ->where(
-        function( NestedCriteria $builder ): void{
-            $query->where('key2', '<>', 'value2')->orWhereNot('key3', 'value3');
-        }
-    )
-    ->get();
+QB::table('foo')->where('key', '=', 'value')
+    ->where( function( NestedCriteria $builder ): void{
+        $query->where('key2', '<>', 'value2')->orWhereNot('key3', 'value3');
+    })->get();
 // Would result in the following query
 "SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR NOT key3 = 'value3')"
 ```
