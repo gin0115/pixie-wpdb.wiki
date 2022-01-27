@@ -17,3 +17,5 @@ $count = $builder
     ->select( Raw::val( 'COUNT(*) AS field' ) )
     ->first();
 ```    
+
+# Group Where
