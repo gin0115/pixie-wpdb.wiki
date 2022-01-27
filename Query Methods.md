@@ -344,10 +344,10 @@ You can define the offset to return the results from.
 
 ```php
 /**
- * @param int $field
+ * @param int $offset
  * @return QueryBuilderHandler
  */
-public function offset(int $field): QueryBuilderHandler
+public function offset(int $offset): QueryBuilderHandler
 ```
 **Usage**
 ```PHP
@@ -364,16 +364,23 @@ QB::table('players')
 ---
 
 # limit()
-@TODO
+
+You can limit the number of results that are returned
 
 ```php
 /**
- * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
- * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
- * @param mixed $value
- * @return static
+ * @param int $limit
+ * @return QueryBuilderHandler
  */
-public function limit($key, $operator, $value ): self
+public function limit(int $limit): QueryBuilderHandler
+```
+**Usage**
+```PHP
+QB::table('players')
+    ->limit(12)
+    ->get();
+// SELECT * FROM players LIMIT 12
+
 ```
 
 <!-- ******************************************************
