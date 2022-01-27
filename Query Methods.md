@@ -398,10 +398,9 @@ It is possible to order the results by single or multiple columns in either dire
 /**
  * @param string|array<string|int, string|Raw> $fields           Fields to order by
  * @param string                               $defaultDirection Direction to order by, if not defined
- *
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orderBy($fields, string $defaultDirection = 'ASC'): self
+public function orderBy($fields, string $defaultDirection = 'ASC'): QueryBuilderHandler
 ```
 **Single Column**
 
