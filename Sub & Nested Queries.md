@@ -46,8 +46,7 @@ QB::table('foo')
     ->where('key', '=', 'value')
     ->where(
         function( NestedCriteria $builder ): void{
-            $query->where('key2', '<>', 'value2')
-                ->orWhereNot('key3', '=', 'value3');
+            $query->where('key2', '<>', 'value2')->orWhereNot('key3', 'value3');
         }
     )
     ->get();
