@@ -1,3 +1,11 @@
+It is possible to use any of the WordPress WPDB return types `ARRAY_A`, `ARRAY_N`, `OBJECT`, `OBJECT_K`. BUt also to use custom models, complete with a basic constructor and simple hydration.
+
+# Using WPDB return types
+
+# Defining a custom Model
+
+
+
 
 # Setting Model Values
 When we come to set values, there is a small flow the `Hydrator` follows.
