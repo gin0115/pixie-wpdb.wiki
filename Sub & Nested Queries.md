@@ -18,4 +18,6 @@ $count = $builder
     ->first();
 ```    
 
-# Group Where
+# Grouped Where
+
+# Grouped Join
