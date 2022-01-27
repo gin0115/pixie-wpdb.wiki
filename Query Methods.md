@@ -540,43 +540,6 @@ QB::table('players')
 
 > JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) 
 
-**Grouped Where**
-
-Sometimes it is needed to make a grouped where condition. To do this, you can pass a closure into the first parameter to handle this.
-
-```php
-QB::table('foo')
-    ->where('key', '=', 'value')
-    ->where(
-        /**
-         * @param \Closure( NestedCriteria $builder ): void
-         * @return void
-         */
-        function( NestedCriteria $builder ): void{
-            $query->where('key2', '<>', 'value2');
-            $query->where('key3', '=', 'value3');
-        }
-    )
-    ->get();
-// Would result in the following query
-"SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' AND key3 = 'value3')"
-```
-> Can also be used with `orWhere()` `whereNot()` and `orWhereNot()`, even supports JSON selectors.
-
-```php
-QB::table('foo')
-    ->where('key', '=', 'value')
-    ->where(
-        function( NestedCriteria $builder ): void{
-            $query->where('key2', '<>', 'value2')
-                ->orWhereNot('key3', '=', 'value3');
-        }
-    )
-    ->get();
-// Would result in the following query
-"SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR NOT key3 = 'value3')"
-```
-
 <!-- ******************************************************
 ***********************************************************
                  whereNot()
