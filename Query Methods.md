@@ -340,8 +340,22 @@ $min = QB::table('players')
 
 # offset()
 
-@TODO
+You can define the offset to return the results from.
 
+```php
+/**
+ * @param int $field
+ * @return QueryBuilderHandler
+ */
+public function offset(int $field): QueryBuilderHandler
+```
+**Usage**
+```PHP
+QB::table('players')
+    ->offset(12)
+    ->get();
+// SELECT * FROM players OFFSET 12
+```
 <!-- ******************************************************
 ***********************************************************
                  limit()
@@ -351,6 +365,16 @@ $min = QB::table('players')
 
 # limit()
 @TODO
+
+```php
+/**
+ * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
+ * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
+ * @param mixed $value
+ * @return static
+ */
+public function limit($key, $operator, $value ): self
+```
 
 <!-- ******************************************************
 ***********************************************************
@@ -501,7 +525,7 @@ QB::table('players')
 
 > JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) 
 
-## Grouped Where
+**Grouped Where**
 
 Sometimes it is needed to make a grouped where condition. To do this, you can pass a closure into the first parameter to handle this.
 
@@ -528,13 +552,9 @@ QB::table('foo')
 QB::table('foo')
     ->where('key', '=', 'value')
     ->where(
-        /**
-         * @param \Closure( NestedCriteria $builder ): void
-         * @return void
-         */
         function( NestedCriteria $builder ): void{
-            $query->where('key2', '<>', 'value2');
-            $query->orWhereNot('key3', '=', 'value3');
+            $query->where('key2', '<>', 'value2')
+                ->orWhereNot('key3', '=', 'value3');
         }
     )
     ->get();
