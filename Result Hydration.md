@@ -40,7 +40,7 @@ $builder
     ->table('foo')
     ->setFetchMode(Result::class, [new SomethingHelper()])
     ->get();
-// This would then return your results in an array where the primary key is set as the array key.
+// This would then return your results mapped as a Result instance.
 ```
 
 Under the hood the following will happen.

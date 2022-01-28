@@ -443,13 +443,36 @@ QB::table('my_table')
 
 <!-- ******************************************************
 ***********************************************************
-                 group()
+                 groupBy()
 ***********************************************************
 ********************************************************-->
 ---
 
-# group()
-@TODO
+# groupBy()
+You can group your results when used with joins and other expressions.
+```php
+ /**
+ * @param string|string[] $field either the single field or an array of fields
+ * @return QueryBuilderHandler
+ */
+public function groupBy($field): QueryBuilderHandler
+```
+**Example**
+```php
+$customersInCountries = QB::table('Customers')
+    ->select(new Raw('COUNT(CustomerID)'), 'Country')
+    ->groupBy('Country')
+    ->get();
+// SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country;
+
+QB::table('Customers')
+->select('COUNT(CustomerID)', 'Country')
+->groupBy('Country')
+->orderBy(Raw::val('COUNT(CustomerID)'), 'DESC')
+->get();
+
+// SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country ORDER BY COUNT(CustomerID) DESC
+```
 
 <!-- ******************************************************
 ***********************************************************
