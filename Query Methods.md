@@ -482,8 +482,59 @@ QB::table('Customers')
 ---
 
 # having()
-@TODO
 
+You have full access to having, allowing for single or multiple conditions
+
+```php
+ /**
+ * @param string|string[]|Raw|Raw[]  $key       The column to reference
+ * @param string                     $operator  =, <>, >, < 
+ * @param mixed                      $value     The value to look for
+ * @param string                     $joiner    If used on second having statement, the method to join with.
+ * @return QueryBuilderHandler
+ */
+public function having($key, string $operator, $value, string $joiner = 'AND'): QueryBuilderHandler
+```
+**examples**
+```php
+// Using SUM function
+QB::table('order_details')
+    ->select(['product', 'SUM(quantity)' => '"Total quantity"'])
+    ->groupBy('product')
+    ->having('SUM(quantity)', '>', 10)
+    ->get();
+// SELECT product, SUM(quantity) AS "Total quantity" FROM order_details GROUP BY product HAVING SUM(quantity) > 10
+
+// Group by multiple 
+QB::table('movies')
+    ->select('category_id', 'year_released')
+    ->groupBy('year_released')
+    ->having('category_id', '<', 4)
+    ->having('category_id', '>', 2);
+//SELECT category_id, year_released FROM movies GROUP BY year_released HAVING category_id < 4 AND category_id > 2
+```
+
+## orHaving()
+The same as `having()` but uses `OR` as it joiner. 
+```php
+/**
+ * @param string|string[]|Raw|Raw[]  $key       The column to reference
+ * @param string                     $operator  =, <>, >, < 
+ * @param mixed                      $value     The value to look for
+ * @return QueryBuilderHandler
+ */
+    public function orHaving($key, $operator, $value): QueryBuilderHandler
+```
+**examples**
+```php
+QB::table('movies')
+    ->select('category_id', 'year_released')
+    ->groupBy('year_released')
+    ->having('category_id', '<', 4)
+    ->orHaving('category_id', '>', 2);
+//SELECT category_id, year_released FROM movies GROUP BY year_released HAVING category_id < 4 OR category_id > 2
+        
+```
 <!-- ******************************************************
 ***********************************************************
                  where()
