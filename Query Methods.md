@@ -986,10 +986,36 @@ Its possible to filter date column (`date`, `datetime`, `unix`) types for matchi
  * @param string|Raw        $key      
  * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null $value
- * @return self
+ * @return QueryBuilderHandler
  */
-public function whereDate($key, $operator = null, $value = null):
+public function whereDate($key, $operator = null, $value = null):QueryBuilderHandler
 ```
+**DB Table**
+| id      | title | date | datetime | 
+| ----------- | ----------- |----------- | ----------- |
+| 1 | 5 Easy Rules Of Tree | 2022-10-10 | 2022-10-10 18:19:03|
+| 2 | The Death Of Lard| 2010-10-05 | 2010-10-05 18:19:03|
+| 3 | Is Bacon Still Relevant?| 2020-03-10 | 2020-03-10 18:19:03|
+
+**examples**
+```php
+// Filtering date with a date.
+QB::table('foo')->select('id','title')->whereDate('date', '2022-10-10')->first();
+// Result {id:1, title:'5 Easy Rules Of Tree'}
+
+// Filtering DateTime with just a date, this works with UNIX format too
+QB::table('foo')->select('id','title')->whereDate('datetime', '2010-10-05')->first();
+// Result {id:2, title:'The Death Of Lard'}
+
+// Finding all results after a date.
+QB::table('foo')->select('id','title')->whereDate('date', '>', '2019-03-12')->first();
+// Result [
+//    {id: 2, title: 'The Death Of Lard'},
+//    {id: 3, title: 'Is Bacon Still Relevant?'},
+// ]
+```
+
+> JSON Selectors are not currently supported with WHERE DATE functions (including `whereDay()`, `whereMonth()` and `whereYear()`)
 
 ## whereDay()
 
