@@ -14,7 +14,7 @@ If you wish to add additional tables to the query, please use `from()` which fol
  * @param string|Raw  $table  Each table name used  
  * @return QueryBuildHandler
  */
-public function table(...$table): self
+public function table(...$table): QueryBuilderHandler
 ```
 
 **Usage**
@@ -60,7 +60,7 @@ Used to specify the columns of data to return.
  * @param string[]|string|Raw  $field  Fields to be selected. 
  * @return QueryBuildHandler
  */
-public function select(...$field): self
+public function select(...$field): QueryBuilderHandler
 ```
 **Usage**
 ```PHP
@@ -95,7 +95,7 @@ if(thing()){
  * @param string[]|string|Raw  $field  Fields to be selected. 
  * @return QueryBuildHandler
  */
-public function selectDistinct(...$field): self
+public function selectDistinct(...$field): QueryBuilderHandler
 ```
 
 ```PHP
@@ -551,9 +551,9 @@ It is possible to define a where condition as part of a query. Basic syntax is `
  * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function where($key, $operator, $value ): self
+public function where($key, $operator, $value ): QueryBuilderHandler
 ```
 **Usage**
 ```PHP
@@ -590,9 +590,9 @@ The same as `where()` but uses `OR` as it joiner.
  * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orWhere($key, $operator, $value ): self
+public function orWhere($key, $operator, $value ): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -629,9 +629,9 @@ Helps to apply `WHERE NOT` to the query.
  * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereNot($key, $operator, $value ): self
+public function whereNot($key, $operator, $value ): QueryBuilderHandler
 ```
 **Usage**
 ```PHP
@@ -657,9 +657,9 @@ The same as `whereNot()` but uses `OR` as it joiner.
  * @param string|Raw|Closure(NestedCriteria):void        $key       The field key to use to match
  * @param string|mixed|null $operator  Can be used as value, if 3rd arg not passed
  * @param mixed $value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orWhereNot($key, $operator, $value ): self
+public function orWhereNot($key, $operator, $value ): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -692,9 +692,9 @@ Checks if a columns value is null
 ```php
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereNull($key): self
+public function whereNull($key): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -718,9 +718,9 @@ Checks if a columns value is null
 ```php
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orWhereNull($key): self
+public function orWhereNull($key): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -749,9 +749,9 @@ Checks if a columns value is NOT null
 ```php
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereNotNull($key): self
+public function whereNotNull($key): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -772,9 +772,9 @@ The same as `whereNotNull()` but uses `OR` as it joiner.
 ```php
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function OrWhereNotNull($key): self
+public function OrWhereNotNull($key): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -801,9 +801,9 @@ It is possible to create a WHERE IN condition
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[] $values The collection of values to looks for a match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereIn($key, $values): self
+public function whereIn($key, $values): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -836,9 +836,9 @@ Applies an OR joiner with the previous condition.
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[] $values The collection of values to looks for a match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orWhereIn($key, $values): self
+public function orWhereIn($key, $values): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -866,9 +866,9 @@ Filters all column values that are in a collection of options.
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[] $values The collection of values to looks for a match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereNotIn($key, $values): self
+public function whereNotIn($key, $values): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -900,9 +900,9 @@ Applies an OR joiner with the previous condition.
 /**
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed[]|Raw[] $values The collection of values to looks for a match
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orWhereNotIn($key, $values): self
+public function orWhereNotIn($key, $values): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -932,9 +932,9 @@ Filters rows where the defined column/value is between 2 values.
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed|Raw $valueFrom From value
  * @param mixed|Raw  $valueTo From value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function whereBetween($key, $valueFrom , $valueTo): self
+public function whereBetween($key, $valueFrom , $valueTo): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -964,9 +964,9 @@ The same as `whereBetween()` but uses `OR` as the joiner
  * @param string|Raw|Closure(NestedCriteria):void  $key  The field key to use to match
  * @param mixed|Raw $valueFrom From value
  * @param mixed|Raw  $valueTo From value
- * @return static
+ * @return QueryBuilderHandler
  */
-public function orWhereBetween($key, $valueFrom , $valueTo): self
+public function orWhereBetween($key, $valueFrom , $valueTo): QueryBuilderHandler
 ```
 **Usage**
 ```php
@@ -979,6 +979,17 @@ QB::table('players')
 ```
 
 # whereDate()
+
+Its possible to filter date column (`date`, `datetime`, `unix`) types for matching (full) dates.
+```php
+/**
+ * @param string|Raw        $key      
+ * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param mixed|null $value
+ * @return self
+ */
+public function whereDate($key, $operator = null, $value = null):
+```
 
 ## whereDay()
 
