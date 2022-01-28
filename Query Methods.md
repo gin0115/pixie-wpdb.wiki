@@ -1001,17 +1001,17 @@ public function whereDate($key, $operator = null, $value = null):QueryBuilderHan
 ```php
 // Filtering date with a date.
 QB::table('foo')->select('id','title')->whereDate('date', '2022-10-10')->first();
-// Result {id:1, title:'5 Easy Rules Of Tree'}
+// Result { id:1, title:'5 Easy Rules Of Tree' }
 
 // Filtering DateTime with just a date, this works with UNIX format too
 QB::table('foo')->select('id','title')->whereDate('datetime', '2010-10-05')->first();
-// Result {id:2, title:'The Death Of Lard'}
+// Result { id:2, title:'The Death Of Lard' }
 
 // Finding all results after a date.
-QB::table('foo')->select('id','title')->whereDate('date', '>', '2019-03-12')->first();
+QB::table('foo')->select('id','title')->whereDate('date', '>', '2019-03-12')->get();
 // Result [
-//    {id: 2, title: 'The Death Of Lard'},
-//    {id: 3, title: 'Is Bacon Still Relevant?'},
+//    {id: 2, title: 'The Death Of Lard' },
+//    {id: 3, title: 'Is Bacon Still Relevant?' },
 // ]
 ```
 
@@ -1019,7 +1019,63 @@ QB::table('foo')->select('id','title')->whereDate('date', '>', '2019-03-12')->fi
 
 ## whereDay()
 
+It is possible to query a valid date column for any dates with the same day
+
+```php
+/**
+ * @param string|Raw        $key      
+ * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param mixed|null $value
+ * @return QueryBuilderHandler
+ */
+public function whereDay($key, $operator = null, $value = null):QueryBuilderHandler
+```
+
+**examples**
+```php
+// Filtering date with a date.
+QB::table('foo')->select('id','title')->whereDay('date', '10')->get();
+// Result [
+//    {id: 1, title: '5 Easy Rules Of Tree' },
+//    {id: 3, title: 'Is Bacon Still Relevant?' },
+// ]
+
+
+// Filtering DateTime with just a date, this works with UNIX format too
+QB::table('foo')->select('id','title')->whereDay('datetime', '5')->first();
+// Result {id:2, title:'The Death Of Lard'}
+
+```
+
 ## whereMonth()
+
+It is possible to query a valid date column for any dates with the same month
+
+```php
+/**
+ * @param string|Raw        $key      
+ * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param mixed|null $value
+ * @return QueryBuilderHandler
+ */
+public function whereMonth($key, $operator = null, $value = null):QueryBuilderHandler
+```
+
+**examples**
+```php
+// Filtering date with a date.
+QB::table('foo')->select('id','title')->whereMonth('date', '10')->get();
+// Result [
+//    {id: 1, title: '5 Easy Rules Of Tree' },
+//    {id: 2, title: 'The Death Of Lard' },
+// ]
+
+
+// Filtering DateTime with just a date, this works with UNIX format too
+QB::table('foo')->select('id','title')->whereMonth('datetime', '3')->first();
+// Result {id: 3, title: 'Is Bacon Still Relevant?' }
+
+```
 
 ## whereYear()
 
