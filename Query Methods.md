@@ -466,10 +466,10 @@ $customersInCountries = QB::table('Customers')
 // SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country;
 
 QB::table('Customers')
-->select('COUNT(CustomerID)', 'Country')
-->groupBy('Country')
-->orderBy(Raw::val('COUNT(CustomerID)'), 'DESC')
-->get();
+    ->select('COUNT(CustomerID)', 'Country')
+    ->groupBy('Country')
+    ->orderBy(Raw::val('COUNT(CustomerID)'), 'DESC')
+    ->get();
 
 // SELECT COUNT(CustomerID), Country FROM Customers GROUP BY Country ORDER BY COUNT(CustomerID) DESC
 ```
