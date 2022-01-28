@@ -978,6 +978,13 @@ QB::table('players')
 // "SELECT * FROM players WHERE goals_scored BETWEEN 10 AND 49 OR games_played BETWEEN 5 AND 40"
 ```
 
+<!-- ******************************************************
+***********************************************************
+                 whereDate()
+***********************************************************
+********************************************************-->
+---
+
 # whereDate()
 
 Its possible to filter date column (`date`, `datetime`, `unix`) types for matching (full) dates.
@@ -1017,6 +1024,13 @@ QB::table('foo')->select('id','title')->whereDate('date', '>', '2019-03-12')->ge
 
 > JSON Selectors are not currently supported with WHERE DATE functions (including `whereDay()`, `whereMonth()` and `whereYear()`)
 
+<!-- ******************************************************
+***********************************************************
+                 whereDay()
+***********************************************************
+********************************************************-->
+---
+
 ## whereDay()
 
 It is possible to query a valid date column for any dates with the same day
@@ -1047,6 +1061,13 @@ QB::table('foo')->select('id','title')->whereDay('datetime', '5')->first();
 
 ```
 
+<!-- ******************************************************
+***********************************************************
+                 whereMonth()
+***********************************************************
+********************************************************-->
+---
+
 ## whereMonth()
 
 It is possible to query a valid date column for any dates with the same month
@@ -1076,6 +1097,13 @@ QB::table('foo')->select('id','title')->whereMonth('datetime', '3')->first();
 // Result {id: 3, title: 'Is Bacon Still Relevant?' }
 
 ```
+
+<!-- ******************************************************
+***********************************************************
+                 whereYear()
+***********************************************************
+********************************************************-->
+---
 
 ## whereYear()
 
