@@ -8,7 +8,7 @@ While this library is mostly aimed at writing complex queries more cleanly, you 
  *
  * @return int|int[]|mixed|null can return a single row id, array of row ids, null (for failed) or any other value short circuited from event
  */
-public function insert($data);
+public function insert($data)
 ```
 You can add either single rows or groups of rows.
 
@@ -32,6 +32,44 @@ $id = QB::table('foo')->insert([
 // INSERT INTO foo (col1,col2) VALUES (NOW(),CURRENT_TIMESTAMP)
 ```
 
+## insertOnDuplicateKey()
+
+It is possible to make of the 
+```php
+ /**
+ * @param array<string, mixed> $data
+ * @return QueryBuilderHandler
+ */
+public function onDuplicateKeyUpdate(array $data): QueryBuilderHandler
+```
+
+**DB**
+| id | email | counter |
+| --- |---|---|
+|1 | me@me.com | 5|
+|2 | you@you.com | 15|
+
+**example**
+```php
+// Add to counter
+$count = 5;
+
+QB::table('mock_unique')
+    ->onDuplicateKeyUpdate([
+        'email' => 'me@me.com',
+        'counter' => (QB::table('mock_unique')->find('me@me.com', 'email')->counter + $count)
+    ])
+    ->insert([
+
+        'email' => 'me@me.com',
+        'counter' => $count
+    ]);
+
+// {id: 1, email: 'me@me.com', counter: 15}
+```
+> In the above example, as me@me.com is already in the DB (with email as unique column), we add 5 to current count, not set it as 5.
 # update()
+
+# updateOrInsert()
 
 # delete()
