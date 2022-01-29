@@ -63,12 +63,11 @@ QB::table('mock_unique')
         'counter' => (QB::table('mock_unique')->find('me@me.com', 'email')->counter + $count)
     ])
     ->insert([
-
         'email' => 'me@me.com',
         'counter' => $count
     ]);
 
-// {id: 1, email: 'me@me.com', counter: 15}
+// RESULT :: {id: 1, email: 'me@me.com', counter: 15}
 ```
 > In the above example, as me@me.com is already in the DB (with email as unique column), we add 5 to current count, not set it as 5.
 # update()
