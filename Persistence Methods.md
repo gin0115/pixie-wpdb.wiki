@@ -45,6 +45,7 @@ public function onDuplicateKeyUpdate(array $data): QueryBuilderHandler
 
 **DB**
 | id | email | counter |
+| id | email | counter |
 | --- |---|---|
 |1 | me@me.com | 5|
 |2 | you@you.com | 15|
