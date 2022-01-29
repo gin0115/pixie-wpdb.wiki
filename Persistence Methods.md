@@ -23,6 +23,8 @@ $id = QB::table('foo')->insert([
     'col1' => Binding::asString($val1), 
     'col2' => new Binding($val2, Binding::STRING)
 ]);
+// INSERT INTO foo (col1,col2) VALUES ('$val1','$val2')
+
 
 // You can also pass in RAW values if you need to call MYSQL functions or constants.
 $id = QB::table('foo')->insert([
