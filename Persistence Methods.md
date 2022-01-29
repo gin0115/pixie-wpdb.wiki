@@ -34,7 +34,7 @@ $id = QB::table('foo')->insert([
 
 ## insertOnDuplicateKey()
 
-It is possible to make of the 
+It is possible to make of `ON DUPLICATE KEY UPDATE` to handle attempting to create a value in which any `KEY(PRIMARY or UNIQUE)` already exists.
 ```php
  /**
  * @param array<string, mixed> $data
