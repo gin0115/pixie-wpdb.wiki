@@ -2,12 +2,12 @@ It is possible to use any of the WordPress WPDB return types `ARRAY_A`, `ARRAY_N
 
 # Using WPDB Types
 
-By default every instance of the QueryBuilder will return its results in standard `stdClass` objects. This is the same as using the `OBJECT` constant provided by WPDB. To change this, just use the `asObject` method.
+By default every instance of the QueryBuilder will return its results in standard `stdClass` objects. This is the same as using the `OBJECT` constant provided by WPDB. To change this, just use the `setFetchMode` method.
 
 ```php
 $builder
     ->table('foo')
-    ->asObject(OBJECT_K)
+    ->setFetchMode(OBJECT_K)
     ->get();
 // This would then return your results in an array where the primary key is set as the array key.
 ```
@@ -15,7 +15,7 @@ $builder
 
 # Using Custom Models
 
-You can use custom models/objects to return your results. You can even pass in constructor arguments to the class, which will be used when creating the instance (prior to hydration)
+You can use custom models/objects to return your results. You can even pass in constructor arguments to the class, which will be used when creating the instance (prior to hydration). While you can use the `setFetchMode` method, its usually a little easier to read using the `asObject` method.
 
 ```php
 class Result {
