@@ -49,7 +49,7 @@ public function onDuplicateKeyUpdate(array $data): QueryBuilderHandler
 |1 | me@me.com | 5|
 |2 | you@you.com | 15|
 
-id = **PRIMARY KEY** INT
+id = **PRIMARY KEY**   
 email = **UNIQUE KEY** 
 
 **example**
