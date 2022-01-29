@@ -2,12 +2,12 @@ It is possible to use any of the WordPress WPDB return types `ARRAY_A`, `ARRAY_N
 
 # Using WPDB Types
 
-By default every instance of the QueryBuilder will return its results in standard `stdClass` objects. This is the same as using the `OBJECT` constant provided by WPDB. To change this, just use the `setFetchMode` method.
+By default every instance of the QueryBuilder will return its results in standard `stdClass` objects. This is the same as using the `OBJECT` constant provided by WPDB. To change this, just use the `asObject` method.
 
 ```php
 $builder
     ->table('foo')
-    ->setFetchMode(OBJECT_K)
+    ->asObject(OBJECT_K)
     ->get();
 // This would then return your results in an array where the primary key is set as the array key.
 ```
@@ -33,12 +33,12 @@ class Result {
 
 > For more details on setting values, please see below
 
-In the `Result` class, we need to pass in an argument when this is constructed. To do this, we can just pass the class name and the dependencies to the `setFetchMode` method.
+In the `Result` class, we need to pass in an argument when this is constructed. To do this, we can just pass the class name and the dependencies to the `asObject` method.
 
 ```php
 $builder
     ->table('foo')
-    ->setFetchMode(Result::class, [new SomethingHelper()])
+    ->asObject(Result::class, [new SomethingHelper()])
     ->get();
 // This would then return your results mapped as a Result instance.
 ```

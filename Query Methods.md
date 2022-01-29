@@ -40,6 +40,35 @@ $builder->table('foo AS f')->get();
 $builder->table('foo AS f')->get();
 "SELECT * FROM p_foo AS f"
 ```
+<!-- ******************************************************
+***********************************************************
+                 asObject()
+***********************************************************
+********************************************************-->
+---
+
+# asObject()
+It is possible to return your results back in as an object, you can read more about it on the [Result Hydration](Result%20Hydration) page.
+```php
+/**
+ * @param class-string      $className        The fully namespaced name of the object
+ * @param array<int, mixed> $constructorArgs  Array of any values needed to construct the object.
+ * @return QueryBuilderHandler
+ */
+public function asObject($className, $constructorArgs = array()): QueryBuilderHandler
+```
+**example**
+```php
+$model = QB::table( 'my_table' )->asObject(MyModel::class)->select( 'id' )->first();
+
+var_dump($model);
+/*
+object(MyModel)#1 (2) {
+  ["id"] => int(1)
+  ["name"] => string(5) "Glynn"
+}
+*/
+```
 
 <!-- ******************************************************
 ***********************************************************
