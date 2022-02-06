@@ -1195,7 +1195,7 @@ QB::table('reference')
     ->join('other', 'other.reference', '=', 'reference.id')
     ->get();
 
-"SELECT * FROM reference JOIN other ON other.reference, =, reference.id"
+"SELECT * FROM reference JOIN other ON other.reference = reference.id"
 
 // Multiple tables can be joined.
 
@@ -1208,7 +1208,7 @@ QB::table('reference')
     ->join('other', 'other.reference', '=', 'reference.id', 'NATURAL')
     ->get();
 
-"SELECT * FROM reference NATURAL JOIN other ON other.reference, =, reference.id"
+"SELECT * FROM reference NATURAL JOIN other ON other.reference = reference.id"
 ```
 
 > JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
