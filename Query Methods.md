@@ -1139,6 +1139,8 @@ QB::table('foo')->select('id','title')->whereMonth('datetime', '3')->first();
 # join()
 @TODO
 
+> You can do joins ON multiple conditions using a [grouped join](Sub%20&%20Nested%20Queries#grouped-join)
+
 ## leftJoin()
 @TODO
 
