@@ -1194,6 +1194,7 @@ public function join($table, $key, ?string $operator = null, $value = null, $typ
 QB::table('reference')
     ->join('other', 'other.reference', '=', 'reference.id')
     ->get();
+
 "SELECT * FROM reference JOIN other ON other.reference, =, reference.id"
 
 // Multiple tables can be joined.
@@ -1206,6 +1207,7 @@ QB::table('reference')
 QB::table('reference')
     ->join('other', 'other.reference', '=', 'reference.id', 'STRAIGHT_JOIN')
     ->get();
+    
 "SELECT * FROM reference STRAIGHT_JOIN other ON other.reference, =, reference.id"
 ```
 
