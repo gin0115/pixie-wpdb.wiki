@@ -60,4 +60,41 @@ QB::table('foo')
 
 # Grouped Join
 
-@todo
+It is possible to create joins with multiple conditions, this can be done with any existing (none json) join method (join(), leftJoin(), rightJoin(), crossJoin() and outerJoin())
+
+Passing a closure as the second parameter, will allow the defining of multiple `on` conditions.
+```php
+/**
+ * Closure for Join
+ * @param JoinBuilder $builder 
+ * @return void
+ */
+function(JoinBuilder $builder): void{
+    /**
+     * On condition
+     * @param    string|Raw  $column    Column or expression for rows from table being joined
+     * @param    string      $operator  Any valid MYSQL operators [=, !=, <, >]
+     * @param    string|Raw  $value     Column or expression to join from existing table
+     */
+    $builder->on('table.col', '=', 'reference.col');
+
+     /**
+     * Or On condition
+     * @param    string|Raw  $column    Column or expression for rows from table being joined
+     * @param    string      $operator  Any valid MYSQL operators [=, !=, <, >]
+     * @param    string|Raw  $value     Column or expression to join from existing table
+     */
+    $builder->orOn('table.col', '=', 'reference.col');
+}
+```
+
+**example**
+```php
+QB::able('foo')
+    ->lefJoin('bar', function (JoinBuilder $builder): void {
+        $builder->on('bar.id', '!=', 'foo.id');
+        $builder->on('bar.baz', '!=', 'foo.baz');
+    });
+
+"SELECT * FROM foo LEFT JOIN bar ON bar.id != foo.id AND bar.baz != foo.baz"
+```
