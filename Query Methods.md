@@ -1198,7 +1198,14 @@ QB::table('reference')
 "SELECT * FROM reference JOIN other ON other.reference = reference.id"
 
 // Multiple tables can be joined.
+QB::table('reference')
+    ->join('other', 'other.reference', '=', 'reference.id')
+    ->join('another', 'another.id', '=', 'reference.id');
+    ->get();
 
+"SELECT * FROM reference 
+JOIN other ON other.reference = reference.id
+JOIN another ON another.id = reference.id"
 ```
 
 > The parent join() method allows the passing of the $type, so those without helpers can still be used.
@@ -1212,6 +1219,12 @@ QB::table('reference')
 ```
 
 > JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
+
+ ```php
+QB::table('reference')
+    ->join('other', 'other.json->someKey->value', '=', 'reference.json->id')
+    ->get();
+```
 
 > You can do joins ON multiple conditions using a [grouped join](Sub%20&%20Nested%20Queries#grouped-join)
 
