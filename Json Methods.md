@@ -8,7 +8,7 @@ It is possible to select single values (either inner object/array or just values
 
 ```php
 /**
- * @param string|Raw           $column      The Database column holding JSON document  
+ * @param string|Raw           $column   The Database column holding JSON document  
  * @param string|string[]|Raw  $nodes       Either single node, array of nodes or raw expression  
  * @param string               $alias       Sets the 'AS Alias'   
  * @return QueryBuildHandler
@@ -50,13 +50,13 @@ It is possible to select single values (either inner object/array or just values
 
 ```php
 /**
- * @param string|Raw          $key      The database column which holds the JSON value
+ * @param string|Raw          $column   The database column which holds the JSON value
  * @param string|string[]|Raw $nodes    Either single node, array of nodes or raw expression
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value    The value to match to the JSON value
  * @return QueryBuilderHandler
  */
-public function whereJson($key, $nodes, $operator, $value ): QueryBuilderHandler
+public function whereJson($column, $nodes, $operator, $value ): QueryBuilderHandler
 ```
 
 > It is possible to omit the `$operator` value and it assumed as `=`  
@@ -95,13 +95,13 @@ It is possible to create a `Where value inside JSON document doesn't match the o
 
 ```php
 /**
- * @param string|Raw          $key      The database column which holds the JSON value
+ * @param string|Raw          $column   The database column which holds the JSON value
  * @param string|string[]|Raw $nodes    Either single node, array of nodes or raw expression
  * @param string|mixed|null   $operator Can be used as value, if 3rd arg not passed
  * @param mixed|null          $value    The value to match to the JSON value
  * @return QueryBuilderHandler
  */
-public function whereNotJson($key, $nodes, $operator, $value ): QueryBuilderHandler
+public function whereNotJson($column, $nodes, $operator, $value ): QueryBuilderHandler
 ```
 
 > It is possible to omit the `$operator` value and it assumed as `=`  
@@ -139,12 +139,12 @@ It is possible to create a `Where value inside JSON document doesn't match the o
 
 ```php
 /**
- * @param string|Raw          $key       The database column which holds the JSON value
+ * @param string|Raw          $column    The database column which holds the JSON value
  * @param string|string[]|Raw $nodes     Either single node, array of nodes or raw expression
  * @param mixed[]             $values    Array of values to look for a match in
  * @return QueryBuilderHandler
  */
-public function whereInJson($key, $nodes, $values ): QueryBuilderHandler
+public function whereInJson($column, $nodes, $values ): QueryBuilderHandler
 ```
 
 **DB Table**
@@ -185,12 +185,12 @@ It is possible to create a `Where value inside JSON document doesn't match the o
 
 ```php
 /**
- * @param string|Raw          $key       The database column which holds the JSON value
+ * @param string|Raw          $column    The database column which holds the JSON value
  * @param string|string[]|Raw $nodes     Either single node, array of nodes or raw expression
  * @param mixed[]             $values    Array of values to look for a match NOT in
  * @return QueryBuilderHandler
  */
-public function whereNotInJson($key, $nodes, $values ): QueryBuilderHandler
+public function whereNotInJson($column, $nodes, $values ): QueryBuilderHandler
 ```
 
 **DB Table**
@@ -228,13 +228,13 @@ It is possible to create a `Where value inside JSON document doesn't match the o
 
 ```php
 /**
- * @param string|Raw          $key       The database column which holds the JSON value
+ * @param string|Raw          $column    The database column which holds the JSON value
  * @param string|string[]|Raw $nodes     Either single node, array of nodes or raw expression
  * @param int|float|Raw       $valueFrom The min value
  * @param int|float|Raw       $valueTo   The max value
  * @return QueryBuilderHandler
  */
-public function whereBetweenJson($key, $nodes, $valueFrom, $valueTo ): QueryBuilderHandler
+public function whereBetweenJson($column, $nodes, $valueFrom, $valueTo ): QueryBuilderHandler
 ```
 
 **DB Table**
@@ -266,7 +266,7 @@ It is possible to order a query by a single or multiple values. The basic `arrow
   
 ```php
 /**
- * @param string|Raw           $column      The Database column holding JSON document  
+ * @param string|Raw           $column   The Database column holding JSON document  
  * @param string|string[]|Raw  $nodes       Either single node, array of nodes or raw expression  
  * @param string               $direction   Direction 'ASC' or 'DESC'.   
  * @return QueryBuildHandler
