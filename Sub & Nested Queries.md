@@ -31,8 +31,8 @@ QB::table('foo')
          * @return void
          */
         function( NestedCriteria $builder ): void{
-            $query->where('key2', '<>', 'value2');
-            $query->where('key3', '=', 'value3');
+            $builder->where('key2', '<>', 'value2');
+            $builder->where('key3', '=', 'value3');
         }
     )
     ->get();
@@ -44,9 +44,15 @@ QB::table('foo')
 ```php
 QB::table('foo')
     ->where('key', '=', 'value')
-    ->where( function( NestedCriteria $builder ): void {
-        $query->where('key2', '<>', 'value2')->orWhereNot('key3', 'value3');
-    })->get();
+    ->where( 
+        /**
+         * @param \Closure( NestedCriteria $builder ): void
+         * @return void
+         */
+        function( NestedCriteria $builder ): void {
+            $builder->where('key2', '<>', 'value2')->orWhereNot('key3', 'value3');
+        }
+    )->get();
 // Would result in the following query
 "SELECT * FROM foo WHERE key = 'value' AND (key2 <> 'value2' OR NOT key3 = 'value3')"
 ```
