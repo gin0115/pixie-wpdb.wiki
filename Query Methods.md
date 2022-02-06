@@ -1174,7 +1174,7 @@ QB::table('foo')->select('id','title')->whereYear('datetime', '2022')->first();
 
 It is possible to join 2 tables or sub queries using any of the common MYSQL methods. 
 
-> The parent join() method allows the passing of the method, so those without helpers can still be used.
+
 
 ```php
  /**
@@ -1190,6 +1190,16 @@ public function join($table, $key, ?string $operator = null, $value = null, $typ
 ```
 > JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
 
+```php
+QB::table('reference')
+    ->join('other', 'other.reference', '=', 'reference.id')
+    ->get();
+"SELECT * FROM reference JOIN other ON other.reference, =, reference.id"
+```
+
+
+
+> The parent join() method allows the passing of the $type, so those without helpers can still be used.
 
 > You can do joins ON multiple conditions using a [grouped join](Sub%20&%20Nested%20Queries#grouped-join)
 
