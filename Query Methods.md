@@ -1188,7 +1188,7 @@ It is possible to join 2 tables or sub queries using any of the common MYSQL met
  */
 public function join($table, $key, ?string $operator = null, $value = null, $type = 'inner'): QueryBuilderHandler
 ```
-**example**
+**examples**
 
 ```php
 QB::table('reference')
