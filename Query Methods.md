@@ -1188,18 +1188,28 @@ It is possible to join 2 tables or sub queries using any of the common MYSQL met
  */
 public function join($table, $key, ?string $operator = null, $value = null, $type = 'inner'): QueryBuilderHandler
 ```
-> JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
+**example**
 
 ```php
 QB::table('reference')
     ->join('other', 'other.reference', '=', 'reference.id')
     ->get();
 "SELECT * FROM reference JOIN other ON other.reference, =, reference.id"
+
+// Multiple tables can be joined.
+
 ```
 
-
-
 > The parent join() method allows the passing of the $type, so those without helpers can still be used.
+
+```php
+QB::table('reference')
+    ->join('other', 'other.reference', '=', 'reference.id', 'STRAIGHT_JOIN')
+    ->get();
+"SELECT * FROM reference STRAIGHT_JOIN other ON other.reference, =, reference.id"
+```
+
+> JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
 
 > You can do joins ON multiple conditions using a [grouped join](Sub%20&%20Nested%20Queries#grouped-join)
 
