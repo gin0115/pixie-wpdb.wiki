@@ -115,3 +115,9 @@ QB::able('foo')
 
 "SELECT * FROM foo LEFT JOIN bar ON bar.id != foo.id OR bar.baz != foo.baz"
 ```
+
+> It is possible to grouped joins using type/methods which do not have helpers
+```php
+QB::table('foo')
+    ->join('bar', function($builder){...}, null, null, 'STRAIGHT_JOIN')
+```
