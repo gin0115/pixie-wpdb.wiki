@@ -6,18 +6,18 @@
 [![GitHub issues](https://img.shields.io/github/issues/gin0115/pixie-wpdb)](https://github.com/gin0115/pixie-wpdb/issues)
 [![Open Source Love](https://badges.frapsoft.com/os/mit/mit.svg?v=102)]()
 
-A lightweight, expressive, query builder for WordPRess it can also be referred as a Database Abstraction Layer. Pixie WPDB supports WPDB ONLY and it takes care of query sanitization, table prefixing and many other things with a unified API.
+An expressive, query builder for WordPRess it can also be referred as a Database Abstraction Layer. Pixie WPDB supports WPDB ONLY and it takes care of query sanitization, table prefixing and many other things with a unified API.
 
 > **Pixie WPDB** is an adaption of `pixie` originally written by [usmanhalalit](https://github.com/usmanhalalit). [Pixie](https://github.com/usmanhalalit/pixie) is no longer under active development.
 
 # Features
 * [Fluent API](Query%20Methods)
 * [Nested Queries](Sub%20&%20Nested%20Queries)
-* [Multiple Connections](Home#setup-config)
+* [Multiple Connections](Home#setup-connection)
 * [Sub Queries](Sub%20&%20Nested%20Queries)
 * [JSON Support](Json%20Methods)
 * [Model Hydration](Result%20Hydration)
-* [Custom Alias Facade](Home#setup-config)
+* [Custom Alias Facade](Home#connection-alias)
 * [Raw SQL Expressions](Bindings%20&%20Raw%20Expressions)
 * [Value Type Binding](Bindings%20&%20Raw%20Expressions)
 * [Transaction Support](Transactions)
