@@ -21,6 +21,13 @@ $count = $builder
 # Nested Where
 
 Sometimes it is needed to make a nested where condition. To do this, you can pass a closure into the first parameter to handle this.
+```php
+/**
+ * @param NestedCriteria $builder
+ * @return void
+ */
+function( NestedCriteria $builder ): void
+```
 
 ```php
 QB::table('foo')
@@ -69,7 +76,7 @@ Passing a closure as the second parameter, will allow the defining of multiple `
  * @param JoinBuilder $builder 
  * @return void
  */
-function(JoinBuilder $builder): void{
+function(JoinBuilder $builder): void {
     /**
      * On condition
      * @param    string|Raw  $column    Column or expression for rows from table being joined
@@ -90,6 +97,7 @@ function(JoinBuilder $builder): void{
 
 **example**
 ```php
+// AND ON
 QB::able('foo')
     ->lefJoin('bar', function (JoinBuilder $builder): void {
         $builder->on('bar.id', '!=', 'foo.id');
@@ -97,4 +105,13 @@ QB::able('foo')
     });
 
 "SELECT * FROM foo LEFT JOIN bar ON bar.id != foo.id AND bar.baz != foo.baz"
+
+// OR ON
+QB::able('foo')
+    ->lefJoin('bar', function (JoinBuilder $builder): void {
+        $builder->on('bar.id', '!=', 'foo.id');
+        $builder->orOn('bar.baz', '!=', 'foo.baz');
+    });
+
+"SELECT * FROM foo LEFT JOIN bar ON bar.id != foo.id OR bar.baz != foo.baz"
 ```
