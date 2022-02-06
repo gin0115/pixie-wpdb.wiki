@@ -47,7 +47,7 @@ It is possible to make of `ON DUPLICATE KEY UPDATE` to handle attempting to crea
 public function onDuplicateKeyUpdate(array $data): QueryBuilderHandler
 ```
 
-**DB**
+**example**
 | id | email | counter |
 | --- |---|---|
 |1 | me@me.com | 10|
@@ -56,7 +56,6 @@ public function onDuplicateKeyUpdate(array $data): QueryBuilderHandler
 id = **PRIMARY KEY**   
 email = **UNIQUE KEY** 
 
-**example**
 ```php
 // Add to counter
 $count = 5;
@@ -89,14 +88,14 @@ You can update any number of columns, based on the conditions defined in the que
  */
 public function update(array $data): ?int
 ```
-**DB**
+**example**
+
 | id |  email | campaign | sent |
 | --- |---|---|---|
 |1 | me@me.com | silver | false |
 |2 | you@you.com | silver | false |
 |3 | someone@else.com | gold | false |
 |4 | joe@blogss.com | bronze | false |
-**example**
 ```php
 // All none bronze campaigns.
 $updated = QB::table('subscribers')
@@ -120,13 +119,12 @@ This allows for the passing a set of criteria which if matched will update the p
  */
 public function updateOrInsert(array $attributes, array $values = [])
 ```
-**DB**
+**Example**
 | id | email | score |
 | --- |---|---|
 |1 | me@me.com | 10|
 |2 | you@you.com | 15|
 
-**Example**
 ```php
 // Update with matching
 QB::table('scores')
@@ -153,8 +151,6 @@ Like update, it is possible to create a query with a set of conditions and have 
 public function delete()
 ```
 **Example**  
-
-_DB_
 | id |  email | campaign | sent |
 | --- |---|---|---|
 |1 | me@me.com | silver | true |
