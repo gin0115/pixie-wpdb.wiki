@@ -1135,6 +1135,40 @@ QB::table('foo')->select('id','title')->whereMonth('datetime', '3')->first();
 ---
 
 ## whereYear()
+It is possible to query a valid date column for any dates with the same year
+
+```php
+/**
+ * @param string|Raw        $key      
+ * @param string|mixed|null $operator Can be used as value, if 3rd arg not passed
+ * @param mixed|null $value
+ * @return QueryBuilderHandler
+ */
+public function whereYear($key, $operator = null, $value = null):QueryBuilderHandler
+```
+
+
+**examples**
+```php
+// Filtering date with a date.
+QB::table('foo')->select('id','title')->whereYear('date', '!=', '2010')->get();
+// Result [
+//    {id: 1, title: '5 Easy Rules Of Tree' },
+//    {id: 3, title: 'Is Bacon Still Relevant?' },
+// ]
+
+
+// Filtering DateTime with just a date, this works with UNIX format too
+QB::table('foo')->select('id','title')->whereYear('datetime', '2022')->first();
+// Result {id: 1, title: '5 Easy Rules Of Tree' }
+
+```
+<!-- ******************************************************
+***********************************************************
+                 join()
+***********************************************************
+********************************************************-->
+---
 
 # join()
 @TODO
