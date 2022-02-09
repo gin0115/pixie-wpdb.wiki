@@ -1,6 +1,8 @@
+## JSON FUNCTIONALITY IS SET TO BE REFACTORED AND THIS API WILL CHANGE ##
+
 Along side the ability to traverse and work with JSON documents using the Laravel style _arrow selectors_. We also have a collection of JSON helper methods, these allow for more complex functionality, while increasing readability.
 
-> All of these methods are part of the main `QueryBuilderHandler` instance and can be used in the same manor of the none JSON versions of these methods.
+> if you wish to access these methods, please call `jsonBuilder()` before defining your query.
 
 # selectJson()
 
@@ -26,7 +28,8 @@ public function selectJson($column, $nodes, $alias): QueryBuilderHandler
 
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->select('id', 'title')
     ->selectJson('authorData',['data','author_name'], 'author')
     ->get()
@@ -71,7 +74,8 @@ public function whereJson($column, $nodes, $operator, $value ): QueryBuilderHand
 
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->whereJson('authorData',['data','id'], 12)
     ->orWhereJson('authorData',['data','id'], 24)
     ->get()
@@ -116,7 +120,8 @@ public function whereNotJson($column, $nodes, $operator, $value ): QueryBuilderH
 
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->whereNotJson('authorData',['data','id'], 24)
     ->orWhereNotJson('authorData',['data','id'], 42)
     ->get()
@@ -157,7 +162,8 @@ public function whereInJson($column, $nodes, $values ): QueryBuilderHandler
 
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->whereInJson('choices',['data','colour'], ['green', 'yellow'])
     ->orWhereInJson('choices',['data','flavour'], ['bacon', 'cheese', 'pear'])
     ->get()
@@ -203,7 +209,8 @@ public function whereNotInJson($column, $nodes, $values ): QueryBuilderHandler
 
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->whereNotInJson('choices',['data','colour'], ['green', 'yellow'])
     ->orWhereNotInJson('choices',['data','flavour'], ['bacon', 'cheese', 'pear'])
     ->get()
@@ -247,7 +254,8 @@ public function whereBetweenJson($column, $nodes, $valueFrom, $valueTo ): QueryB
 
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->whereBetweenJson('choices',['data','step1'], 7, 9)
     ->orWhereBetweenJson('choices',['data','step2'], 7, 9)
     ->get()
@@ -283,7 +291,8 @@ public function orderByJson($column, $nodes, $direction='ASC'): QueryBuilderHand
 | 4 | Examples | {"stats":{"likes":45, "dislikes":14}}|
 **Usage**
 ```php
-$builder->table('foo')
+$builder->jsonBuilder()
+    ->table('foo')
     ->orderByJson('metaData',['stats','likes'], 'DESC')
     ->orderByJson('metaData',['stats','dislikes'], 'ASC')
     ->get()
