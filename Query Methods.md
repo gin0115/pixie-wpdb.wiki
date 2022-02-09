@@ -1195,7 +1195,7 @@ QB::table('reference')
     ->join('other', 'other.reference', '=', 'reference.id')
     ->get();
 
-"SELECT * FROM reference JOIN other ON other.reference = reference.id"
+"SELECT * FROM reference INNER JOIN other ON other.reference = reference.id"
 
 // Multiple tables can be joined.
 QB::table('reference')
@@ -1204,8 +1204,8 @@ QB::table('reference')
     ->get();
 
 "SELECT * FROM reference 
-JOIN other ON other.reference = reference.id
-JOIN another ON another.id = reference.id"
+INNER JOIN other ON other.reference = reference.id
+INNER JOIN another ON another.id = reference.id"
 ```
 
 > The parent join() method allows the passing of the $type, so those without helpers can still be used.
