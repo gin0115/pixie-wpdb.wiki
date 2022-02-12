@@ -1200,7 +1200,9 @@ QB::table('bar')
         $foo->showFullName,
         fn($builder) => $builder->select(['fullname' => 'name']),
         fn($builder) => $builder->select(['username' => 'name']),
-    );
+    )
+    ->where('bio', 'like', '%something%')
+    ->get();
 // Would return either fullname or username as name field based on  $foo->showFullName
 ```
 <!-- ******************************************************
