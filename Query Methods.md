@@ -1162,6 +1162,46 @@ QB::table('foo')->select('id','title')->whereYear('date', '!=', '2010')->get();
 QB::table('foo')->select('id','title')->whereYear('datetime', '2022')->first();
 // Result {id: 1, title: '5 Easy Rules Of Tree' }
 
+
+```
+
+<!-- ******************************************************
+***********************************************************
+                 when()
+***********************************************************
+********************************************************-->
+---
+# when()
+
+It is possible to have an inline `if` or `if/else` as part of a statement declaration.
+```php
+/**
+ * @param bool             $condition
+ * @param \Closure         $if
+ * @param \Closure|null    $else
+ * @return self
+ */
+public function when(bool $condition, \Closure $if, ?\Closure $else = null): self
+```
+**example**
+```php
+# IF expression
+QB::table('foo')
+    ->where('type', 'free')
+    ->when(
+        $user->type === 'premium', 
+        fn($builder)=> $builder->orWhere('type', 'premium')
+    );
+// Would only add the orWhere() condition if the user type was premium
+
+# IFELSE expression
+QB::table('bar')
+    ->when(
+        $foo->showFullName,
+        fn($builder) => $builder->select(['fullname' => 'name']),
+        fn($builder) => $builder->select(['username' => 'name']),
+    );
+// Would return either fullname or username as name field based on  $foo->showFullName
 ```
 <!-- ******************************************************
 ***********************************************************
