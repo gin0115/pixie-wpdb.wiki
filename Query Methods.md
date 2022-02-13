@@ -1196,6 +1196,7 @@ QB::table('foo')
 
 # IFELSE expression
 QB::table('bar')
+    ->select('id', 'bio')
     ->when(
         $foo->showFullName,
         fn($builder) => $builder->select(['fullname' => 'name']),
@@ -1270,17 +1271,127 @@ QB::table('reference')
 
 > You can do joins ON multiple conditions using a [grouped join](Sub%20&%20Nested%20Queries#grouped-join)
 
-## leftJoin()
-@TODO
+
+<!-- ******************************************************
+***********************************************************
+                 whereYear()
+***********************************************************
+********************************************************-->
+---
+
 
 ## leftJoin()
-@TODO
+As with join, but for `LEFT JOIN`
+```php
+/**
+ * @param string|Raw $table
+ * @param string|Raw|Closure $key
+ * @param string|null $operator
+ * @param mixed $value
+ *
+ * @return static
+ */
+public function leftJoin($table, $key, $operator = null, $value = null): self
+```
+**example**
+
+```php
+QB::table('reference')
+    ->leftJoin('other', 'other.reference', '=', 'reference.id')
+    ->get();
+
+"SELECT * FROM reference LEFT JOIN other ON other.reference = reference.id"
+```
+
+> JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
+
+ ```php
+QB::table('reference')
+    ->leftJoin('other', 'other.json->someKey->value', '=', 'reference.json->id')
+    ->get();
+```
+
+
+<!-- ******************************************************
+***********************************************************
+                 rightJoin()
+***********************************************************
+********************************************************-->
+---
+
 
 ## rightJoin()
-@TODO
+As with join, but for `RIGHT JOIN`
+```php
+/**
+ * @param string|Raw $table
+ * @param string|Raw|Closure $key
+ * @param string|null $operator
+ * @param mixed $value
+ *
+ * @return static
+ */
+public function rightJoin($table, $key, $operator = null, $value = null): self
+```
+**example**
+
+```php
+QB::table('reference')
+    ->rightJoin('other', 'other.reference', '=', 'reference.id')
+    ->get();
+
+"SELECT * FROM reference RIGHT JOIN other ON other.reference = reference.id"
+```
+
+> JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
+
+ ```php
+QB::table('reference')
+    ->rightJoin('other', 'other.json->someKey->value', '=', 'reference.json->id')
+    ->get();
+```
+
+
+
+<!-- ******************************************************
+***********************************************************
+                 outerJoin()
+***********************************************************
+********************************************************-->
+---
+
 
 ## outerJoin()
-@TODO
+As with join, but for `OUTER JOIN`
+```php
+/**
+ * @param string|Raw $table
+ * @param string|Raw|Closure $key
+ * @param string|null $operator
+ * @param mixed $value
+ *
+ * @return static
+ */
+public function outerJoin($table, $key, $operator = null, $value = null): self
+```
+**example**
+
+```php
+QB::table('reference')
+    ->outerJoin('other', 'other.reference', '=', 'reference.id')
+    ->get();
+
+"SELECT * FROM reference OUTER JOIN other ON other.reference = reference.id"
+```
+
+> JSON Arrow selectors are allows to be used for both `$key` and `$value` in all join methods.
+
+ ```php
+QB::table('reference')
+    ->outerJoin('other', 'other.json->someKey->value', '=', 'reference.json->id')
+    ->get();
+```
+
 
 ## crossJoin()
 @TODO
