@@ -128,12 +128,12 @@ public function updateOrInsert(array $attributes, array $values = [])
 ```php
 // Update with matching
 QB::table('scores')
-    ->updateOrInsert(['email' => 'me@me.com'], ['score' => 20]);
+    ->updateOrInsert(['email' => 'me@me.com'], ['score' => 20, 'email' => 'me@me.com']);
 // Score for me@me.com would now be 20
 
 // Insert as no matching
 QB::table('scores')
-    ->updateOrInsert(['email' => 'someone@else.com'], ['score' => 30]);
+    ->updateOrInsert(['email' => 'someone@else.com'], ['score' => 30, 'email' => 'someone@else.com']);
 // Would insert ['email' => 'someone@else.com', 'score' => 30]
 ```
 > The attributes passed are treated as `where($key => $value)`, so this could update multiple rows. Works best where the attributes are `KEY`s
