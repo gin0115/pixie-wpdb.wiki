@@ -39,6 +39,60 @@ $builder->table('foo AS f')->get();
 # with 'p_' as a prefix
 $builder->table('foo AS f')->get();
 "SELECT * FROM p_foo AS f"
+
+// Since v0.2.0 a table may also be aliased with the ['table' => 'alias'] syntax.
+$builder->table(['foo' => 'f'])->get();
+"SELECT * FROM foo AS f"
+
+// Any defined prefix is applied to the table, not the alias.
+# with 'p_' as a prefix
+$builder->table(['foo' => 'f'])->get();
+"SELECT * FROM p_foo AS f"
+```
+
+> The same `['table' => 'alias']` syntax can be used for join tables, see [`join()`](Query%20Methods#join).
+<!-- ******************************************************
+***********************************************************
+                 when()
+***********************************************************
+********************************************************-->
+---
+
+# when()
+> _Since v0.2.0_
+
+Conditionally apply modifications to the query (Eloquent style). When `$condition` is truthy the `$onTrue` closure is invoked with the query builder; otherwise the optional `$onFalse` closure is invoked. The builder is returned for fluent chaining (or whatever the invoked closure returns, if it returns a value).
+
+```php
+/**
+ * @param bool         $condition  Whether to apply the $onTrue branch
+ * @param Closure      $onTrue     Applied when $condition is true, receives the builder
+ * @param Closure|null $onFalse    Applied when $condition is false, receives the builder
+ * @return QueryBuildHandler
+ */
+public function when(bool $condition, Closure $onTrue, ?Closure $onFalse = null): QueryBuilderHandler
+```
+
+**Usage**
+```php
+$onlyPublished = true;
+
+$builder->table('posts')
+    ->when($onlyPublished, function ($query) {
+        $query->where('post_status', '=', 'publish');
+    })
+    ->get();
+
+"SELECT * FROM posts WHERE post_status = 'publish'"
+
+// With a false branch
+$builder->table('posts')
+    ->when(
+        $showArchived,
+        fn($query) => $query->where('post_status', '=', 'publish'),
+        fn($query) => $query->where('post_status', '=', 'archived')
+    )
+    ->get();
 ```
 <!-- ******************************************************
 ***********************************************************

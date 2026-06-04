@@ -1,8 +1,8 @@
-## JSON FUNCTIONALITY IS SET TO BE REFACTORED AND THIS API WILL CHANGE ##
-
 Along side the ability to traverse and work with JSON documents using the Laravel style _arrow selectors_. We also have a collection of JSON helper methods, these allow for more complex functionality, while increasing readability.
 
 > if you wish to access these methods, please call `jsonBuilder()` before defining your query.
+
+> **v0.2.0 — JSON Support Phase 2** added a set of JSON _modification_ expressions (`JSON_SET`, `JSON_INSERT`, `JSON_MERGE_*`, etc.) accessed via `jsonExpression()`, plus a cast-to-type option on `orderByJson()`. See [JSON Modification (Phase 2)](Json%20Methods#json-modification-phase-2) below. All JSON helpers use the portable verbose `JSON_*` function syntax (never `->`/`->>`) so they run on MySQL 5.7+ and MariaDB 10.2+.
 
 # selectJson()
 
@@ -277,10 +277,20 @@ It is possible to order a query by a single or multiple values. The basic `arrow
  * @param string|Raw           $column   The Database column holding JSON document  
  * @param string|string[]|Raw  $nodes       Either single node, array of nodes or raw expression  
  * @param string               $direction   Direction 'ASC' or 'DESC'.   
+ * @param string|null          $cast        (Since v0.2.0) Optional SQL type to CAST the extracted value to, e.g. 'UNSIGNED' or 'DECIMAL(10,2)'. Null = no cast.
  * @return QueryBuildHandler
  */
-public function orderByJson($column, $nodes, $direction='ASC'): QueryBuilderHandler
+public function orderByJson($column, $nodes, $direction='ASC', $cast=null): QueryBuilderHandler
 ```
+
+> _Since v0.2.0_ — the extracted JSON value is unquoted text by default, so numeric values sort _lexicographically_ ("10" before "9"). Pass the `$cast` argument to sort by the real type:
+> ```php
+> $builder->jsonBuilder()
+>     ->table('foo')
+>     ->orderByJson('metaData', ['stats','likes'], 'DESC', 'UNSIGNED')
+>     ->get();
+> // ORDER BY CAST(JSON_UNQUOTE(JSON_EXTRACT(metaData, "$.stats.likes")) AS UNSIGNED) DESC
+> ```
 
 **DB Table**
 | id      | title | metaData | 
@@ -303,4 +313,45 @@ $builder->jsonBuilder()
   1 => {id: 1, string: "Some Tile", metaData: {stats:{likes:450,dislikes:5}}},
   2 => {id: 4, string: "Examples", metaData: {stats:{likes:45,dislikes:14}}}},
   3 => {id: 2, string: "Foo Bar",  metaData: {stats:{likes:45,dislikes:500}}}
+```
+
+# JSON Modification (Phase 2)
+> _Since v0.2.0_
+
+Phase 2 adds a set of expressions for **modifying** a JSON document. They are built from `jsonExpression()` and return a `Raw` expression, so they compose into `update()`, `insert()`, `select()` and `orderBy()` like any other expression. All use the portable verbose `JSON_*` syntax (MySQL 5.7+ / MariaDB 10.2+).
+
+| Method | Generates | Notes |
+| ------ | --------- | ----- |
+| `set($column, $nodes, $value)` | `JSON_SET` | Insert or update the value at the path |
+| `insert($column, $nodes, $value)` | `JSON_INSERT` | Only if the path does **not** exist |
+| `replace($column, $nodes, $value)` | `JSON_REPLACE` | Only if the path **does** exist |
+| `appendArray($column, $nodes, $value)` | `JSON_ARRAY_APPEND` | Append a value to an array |
+| `insertArray($column, $nodes, $value)` | `JSON_ARRAY_INSERT` | Insert at an index, e.g. `['list[1]']` |
+| `remove($column, $nodes)` | `JSON_REMOVE` | Remove the value at the path |
+| `merge($column, $doc)` / `mergePreserve($column, $doc)` | `JSON_MERGE_PRESERVE` | Merge, preserving duplicate keys as arrays |
+| `mergePatch($column, $doc)` | `JSON_MERGE_PATCH` | RFC 7396 merge (last value wins) |
+
+Scalar values are inlined (strings quoted/escaped, numbers/bools raw, `null` as `NULL`), and array/object values + merge documents are inlined portably as `JSON_EXTRACT('<json>', '$')` (which works on both MySQL **and** MariaDB — `CAST(... AS JSON)` is rejected by MariaDB).
+
+**Usage**
+```php
+$qb = $connection->getQueryBuilder(); // or your JsonQueryBuilder instance
+
+// Update a nested value
+$qb->table('settings')
+    ->where('id', '=', 1)
+    ->update(['data' => $qb->jsonExpression()->set('data', ['profile', 'name'], 'Sam')]);
+// UPDATE settings SET data = JSON_SET(data, "$.profile.name", 'Sam') WHERE id = 1
+
+// Append to a JSON array
+$qb->jsonExpression()->appendArray('data', ['tags'], 'php');
+// JSON_ARRAY_APPEND(data, "$.tags", 'php')
+
+// Merge a document (RFC 7396)
+$qb->jsonExpression()->mergePatch('data', ['active' => true]);
+// JSON_MERGE_PATCH(data, JSON_EXTRACT('{"active":true}', '$'))
+
+// Remove a key
+$qb->jsonExpression()->remove('data', ['legacy']);
+// JSON_REMOVE(data, "$.legacy")
 ```

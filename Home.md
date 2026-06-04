@@ -93,6 +93,7 @@ Values
 | use_wpdb_prefix   | Connection:: USE_WPDB_PREFIX        | BOOL | If true will use WPDB prefix and ignore custom prefix
 | clone_wpdb      | Connection:: CLONE_WPDB       | BOOL | If true, will clone WPDB to not use reference to the instance (usually the $GLOBAL)|
 | show_errors | Connection:: SHOW_ERRORS | BOOL | If set to true will configure WPDB to show/hide errors |
+| throw_on_error | Connection:: THROW_ON_ERROR | BOOL | _Since v0.2.0_ — If true, a WPDB error during execution throws a `Pixie\WpDbException` instead of failing silently. Off by default. |
  
 
 ```php
@@ -101,6 +102,7 @@ $config = [
     Connection::USE_WPDB_PREFIX => true,
     Connection::CLONE_WPDB      => true,
     Connection::SHOW_ERRORS     => false,
+    Connection::THROW_ON_ERROR  => false,
 ];
 ```
 
@@ -132,6 +134,24 @@ If this is defined and set to true, the instance of `WPDB` passed, will be clone
 > @type Bool
 
 If you are planning on using `Transactions` , it is best to ensure errors are enabled. This allows for auto ROLLBACK or COMMIT, through catching Exceptions. If you need to define this either way, its best to also CLONE_WPDB to avoid side effects.
+
+### THROW_ON_ERROR
+
+> @type Bool
+
+> _Since v0.2.0_
+
+By default a `WPDB` error during execution fails silently (matching `WPDB`'s own behaviour). When this is set to `true`, any `$wpdb` error after a query throws a `Pixie\WpDbException` (which extends `Pixie\Exception`), carrying the `$wpdb->last_error` message and the offending SQL.
+
+```php
+$connection = new Connection($wpdb, [Connection::THROW_ON_ERROR => true]);
+
+try {
+    QB::table('missing_table')->get();
+} catch (\Pixie\WpDbException $e) {
+    // $e->getMessage() contains the WPDB error message and the SQL.
+}
+```
 
 ## Connection Alias
 
