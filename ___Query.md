@@ -286,7 +286,7 @@ QB::table('my_table')
     ->orderBy(['jsonData->post_data->upvotes' => 'DESC'])
     ->orderBy(['jsonData->post_data->downvotes' => 'ASC'])
 ```
-> Additional `orderByJson()` docs can be [found here](Json#order-by-json)
+> Additional `orderByJson()` docs can be [found here](Json%20Methods#orderbyjson)
 
 ## Group
 

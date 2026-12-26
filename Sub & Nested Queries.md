@@ -67,7 +67,7 @@ QB::table('foo')
 
 # Grouped Join
 
-It is possible to create joins with multiple conditions, this can be done with any existing (none json) join method ([join()](Query%20Methods#join), [leftJoin()](Query%20Methods#leftjoin), [rightJoin()]((Query%20Methods#rightjoin)), [crossJoin()](Query%20Methods#crossjoin) and [outerJoin()](Query%20Methods#outerjoin))
+It is possible to create joins with multiple conditions, this can be done with any existing (none json) join method ([join()](Query%20Methods#join), [leftJoin()](Query%20Methods#leftjoin), [rightJoin()](Query%20Methods#rightjoin), [crossJoin()](Query%20Methods#crossjoin) and [outerJoin()](Query%20Methods#outerjoin))
 
 Passing a closure as the second parameter, will allow the defining of multiple `on` conditions.
 ```php

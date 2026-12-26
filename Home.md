@@ -1,6 +1,9 @@
 *Pixie WPDB A port of the Pixie Query Builder for WordPress/WPDB*  
 [![GitHub issues](https://img.shields.io/github/release/gin0115/pixie-wpdb)](https://github.com/gin0115/pixie-wpdb/releases)
-![](https://github.com/gin0115/pixie-wpdb/workflows/GitHub_CI/badge.svg " ")
+[![WP6.9 [PHP8.2-8.4] Tests](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_6_9.yaml)
+[![WP7.0 [PHP8.2-8.4] Tests](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_7_0.yaml)
+[![WP7.1 [PHP8.2-8.4] Tests](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_7_1.yaml)
+[![WP7.2 [PHP8.2-8.4] Tests](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/gin0115/pixie-wpdb/actions/workflows/WP_7_2.yaml)
 [![codecov](https://codecov.io/gh/gin0115/pixie-wpdb/branch/master/graph/badge.svg?token=4yEceIaSFP)](https://codecov.io/gh/gin0115/pixie-wpdb)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/gin0115/pixie-wpdb/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/gin0115/pixie-wpdb/?branch=master)
 [![GitHub issues](https://img.shields.io/github/issues/gin0115/pixie-wpdb)](https://github.com/gin0115/pixie-wpdb/issues)
@@ -31,8 +34,8 @@ $thing = QB::table('someTable')->where('something','=', 'something else')->first
 
 ## Perquisites
 
-* WordPress 5.7+ (tested upto 5.9)
-* PHP 7.1+ (includes support for PHP8)
+* WordPress 5.7+ (tested on 6.9, 7.0, 7.1 & 7.2)
+* PHP 8.2+
 * MySql 5.7+ or MariaDB 10.2+
 * Composer (optional)
 

@@ -522,7 +522,7 @@ QB::table('my_table')
     ->orderBy(['jsonData->post_data->upvotes' => 'DESC'])
     ->orderBy(['jsonData->post_data->downvotes' => 'ASC'])
 ```
-> Additional `orderByJson()` docs can be [found here](Json#order-by-json)
+> Additional `orderByJson()` docs can be [found here](Json%20Methods#orderbyjson)
 
 <!-- ******************************************************
 ***********************************************************
@@ -695,7 +695,7 @@ QB::table('players')
 //SELECT * FROM players WHERE team = 'Team A' OR team = 'Team C';
 ```
 
-> JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json-Methods#wherejson) & [`orWhereJson()`](Json-Methods#wherejson) 
+> JSON arrow selectors are allows in keys, we also have JSON Helper methods [`whereJson()`](Json%20Methods#wherejson) & [`orWhereJson()`](Json%20Methods#wherejson) 
 
 <!-- ******************************************************
 ***********************************************************
@@ -1038,7 +1038,7 @@ QB::table('players')
     ->whereBetween('column->keyA->keyB', 10, 49)
     ->get();
 ```
-> [related whereBetweenJson() docs](Json%20Methods#wherenbetweenjson)  
+> [related whereBetweenJson() docs](Json%20Methods#wherebetweenjson)  
 ## orWhereBetween()
 
 The same as `whereBetween()` but uses `OR` as the joiner
