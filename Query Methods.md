@@ -1448,7 +1448,84 @@ QB::table('reference')
 
 
 ## crossJoin()
-@TODO
+
+Takes the same arguments as [`join()`](#join) and creates a `CROSS JOIN`.
+
+```php
+QB::table('foo')
+    ->crossJoin('bar', 'bar.id', '=', 'foo.id')
+    ->get();
+```
+
+## innerJoin()
+
+Takes the same arguments as [`join()`](#join), which is also an `INNER JOIN` by default.
+
+```php
+QB::table('foo')
+    ->innerJoin('bar', 'bar.id', '=', 'foo.id')
+    ->get();
+```
+
+## joinUsing()
+
+A shorter way to join when both tables share the same key name.
+
+```php
+/**
+ * @param string $table The table to join
+ * @param string $key   The column used in both tables
+ * @param string $type  The join type, INNER by default
+ * @return QueryBuilderHandler
+ * @throws Exception If the query does not have exactly 1 base table
+ */
+public function joinUsing(string $table, string $key, string $type = 'INNER'): QueryBuilderHandler
+```
+**Usage**
+```php
+QB::table('foo')
+    ->joinUsing('bar', 'id')
+    ->get();
+// SELECT * FROM foo INNER JOIN bar ON bar.id = foo.id
+```
+> Please use version 0.2.1 or later, earlier versions create an invalid query.
+
+---
+
+# newQuery()
+
+Creates a new, empty query builder using the same connection. A different connection can be passed.
+
+```php
+/**
+ * @param Connection|null $connection
+ * @return QueryBuilderHandler
+ */
+public function newQuery(?Connection $connection = null): QueryBuilderHandler
+```
+
+---
+
+# getQuery()
+
+Returns the query without running it, which is useful for checking the SQL.
+
+```php
+/**
+ * @param string $type  select, insert, insertignore, replace, delete, update or criteriaonly
+ * @param bool|array<mixed, mixed> $dataToBePassed The data for an insert, replace or update
+ * @return QueryObject
+ */
+public function getQuery(string $type = 'select', $dataToBePassed = [])
+```
+**Usage**
+```php
+$query = QB::table('foo')->where('id', '=', 1)->getQuery();
+
+$query->getSql();      // The query with placeholders
+$query->getBindings(); // The values for the placeholders
+$query->getRawSql();   // The query with the values added
+```
 
 
 

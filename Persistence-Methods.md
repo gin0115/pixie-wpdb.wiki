@@ -36,6 +36,15 @@ $id = QB::table('foo')->insert([
 
 **Multiple Rows**
 
+## insertIgnore()
+
+Takes the same data as `insert()`, but any row which would cause a duplicate key error is skipped.
+
+```php
+QB::table('foo')->insertIgnore(['name' => 'Sana', 'description' => 'Blah']);
+// INSERT IGNORE INTO foo (name,description) VALUES ('Sana','Blah')
+```
+
 ## insertOnDuplicateKey()
 
 It is possible to make of `ON DUPLICATE KEY UPDATE` to handle attempting to create a value in which any `KEY(PRIMARY or UNIQUE)` already exists.
@@ -164,5 +173,12 @@ $deleted = QB::table('subscribers')
     ->delete();
 
 // Returns the row deleted count = 2 (1,4);
-var_dump($updated);
+var_dump($deleted);
 ```
+
+`limit()` can be used to set the most rows to delete.
+```php
+QB::table('foo')->limit(5)->delete();
+// DELETE FROM foo LIMIT 5
+```
+> Please use version 0.2.1 or later, earlier versions ignore the limit and delete every matching row.

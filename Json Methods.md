@@ -315,6 +315,81 @@ $builder->jsonBuilder()
   3 => {id: 2, string: "Foo Bar",  metaData: {stats:{likes:45,dislikes:500}}}
 ```
 
+# whereDateJson()
+
+Compares a date held inside a JSON document. If the operator is left out, `=` is used.
+
+```php
+/**
+ * @param string|Raw           $column   The Database column holding JSON document
+ * @param string|string[]|Raw  $nodes    Either single node, array of nodes or raw expression
+ * @param mixed                $operator The operator, or the value if only 3 arguments are passed
+ * @param mixed                $value
+ * @return JsonQueryBuilder
+ */
+public function whereDateJson($column, $nodes, $operator = null, $value = null): JsonQueryBuilder
+```
+The following take the same arguments and compare only that part of the date.
+
+| Method | Compares |
+| ------ | -------- |
+| `whereDateJson()` | The full date, `'2000-10-12'` |
+| `whereDayJson()` | The day of the month, `12` |
+| `whereMonthJson()` | The month, `10` |
+| `whereYearJson()` | The year, `2000` |
+
+**Usage**
+```php
+$builder->jsonBuilder()
+    ->table('foo')
+    ->whereDateJson('metaData', 'date', '2000-10-12')
+    ->get();
+
+$builder->jsonBuilder()
+    ->table('foo')
+    ->whereYearJson('metaData', ['event', 'date'], '>=', 2000)
+    ->get();
+```
+
+---
+
+# joinJson()
+
+Joins 2 tables using values held inside JSON documents. Either side can be a normal column by passing `null` as its nodes.
+
+```php
+/**
+ * @param string|Raw               $table
+ * @param string|Raw               $leftColumn
+ * @param string|Raw|string[]|null $leftNodes   The json key/index to search
+ * @param string                   $operator
+ * @param string|Raw               $rightColumn
+ * @param string|Raw|string[]|null $rightNodes
+ * @param string                   $type
+ * @return JsonQueryBuilder
+ */
+public function joinJson($table, $leftColumn, $leftNodes, string $operator, $rightColumn, $rightNodes, $type = 'inner'): JsonQueryBuilder
+```
+`leftJoinJson()`, `rightJoinJson()`, `outerJoinJson()` and `crossJoinJson()` take the same arguments, without `$type`.
+
+**Usage**
+```php
+// JSON values on both sides
+$builder->jsonBuilder()
+    ->table('foo')
+    ->joinJson('bar', 'foo.id', ['key1', 'key2'], '=', 'bar.id', 'index[2]')
+    ->get();
+// SELECT * FROM foo INNER JOIN bar ON JSON_UNQUOTE(JSON_EXTRACT(foo.id, "$.key1.key2")) = JSON_UNQUOTE(JSON_EXTRACT(bar.id, "$.index[2]"))
+
+// A normal column on the left
+$builder->jsonBuilder()
+    ->table('foo')
+    ->leftJoinJson('bar', 'foo.category', null, '=', 'bar.metaData', ['data', 'category'])
+    ->get();
+```
+
+---
+
 # JSON Modification (Phase 2)
 > _Since v0.2.0_
 
